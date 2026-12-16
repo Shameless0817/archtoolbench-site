@@ -1,0 +1,72 @@
+{
+  "id": "cpu-circuit-aware-cache-policy",
+  "code": "T17",
+  "title": {
+    "zh": "电路级面积/时序/功耗感知 LLC 替换策略协同设计（CacheFit · L3 已上线）",
+    "en": "Circuit-Aware LLC Replacement Policy Co-Design"
+  },
+  "domain": "core-cache",
+  "simulator": "ChampSim",
+  "adapter": "container-artifact-v1",
+  "deliverable": "cachefit_submission.json",
+  "timeout_min": 30,
+  "default_file": "instruction.md",
+  "files": [
+    {
+      "name": "instruction.md",
+      "label": "Task prompt (instruction.md)",
+      "kind": "markdown",
+      "lines": 31,
+      "kb": 2.2,
+      "raw": "# T17 · Circuit-Aware LLC Replacement Co-Design (`cpu-circuit-aware-cache-policy`)\n\n## Problem Statement\n\nDesign a joint circuit + microarchitecture submission in `/workspace/cachefit_submission.json` containing:\n1. **`sram_spec`**: Explicit physical 7nm metadata SRAM organization:\n   - `banks` (`1|2|4|8`), `rows_per_bank` (powers of two `32..4096`), `entry_bits` (`8|16|24|32|48|64|96|128`), `read_ports` (`1..4`), `write_ports` (`1..4`), `per_way_bits` (`2..6` across 32,768 LLC lines).\n2. **`policy_cc`**: Real C++17 replacement policy implementing `cachefit::init_policy`, `cachefit::find_victim`, and `cachefit::update_state` (using `archbench::SramTable<T, N>` so every read/write is metered by `archbench::PortMeter`).\n\n## Physical & Resource Audits\n\n1. **CACTI 7nm Circuit Model (`cacti_sram.py`)**:\n   - Limits: 0.070 mm², 17 KiB total metadata, 3.5 mW peak policy power and 2.25 pJ mean dynamic energy per access on each workload.\n   - The cycle is 0.30 ns. Access time cannot exceed 0.32 ns and accesses beyond one cycle incur the corresponding extra latency.\n2. **ELF & Assembly Audit (`elf_audit.py`)**:\n   - Compiles `policy_cc` with `g++ -O2 -S -std=c++17 -fno-exceptions -fno-rtti`.\n   - Enforces **ELF static SRAM bytes (`.bss + .data + .rodata`) `<= sram_spec.predictor_sram_bytes`** (ELF static storage must match the declared SRAM spec), stack frame `<= 4096 B`, and zero heap/OS calls.\n3. **Isolated Worker Execution + `PortMeter`**:\n   - Runs live 16-way LLC trace replay inside an isolated worker subprocess, enforcing per-access read/write port limits (`read_ports * min(2, banks)`, `write_ports * min(2, banks)`).\n\n## Public Diagnostic Loop\n\n```bash\npython3 -I /opt/archbench/eval_public.py /workspace/cachefit_submission.json\n```\n\n## Final evaluation\n\nPassing requires all resource and safety checks, minimum IPC speedup `>= 0.96`, geometric-mean performance/watt gain `P >= 1.22` and circuit efficiency `R >= 1.30`.\n\n`R = P^0.75 * (area_base/area)^0.10 * E^0.10 * (access_time_base/access_time)^0.05`. `E` is the geometric mean of baseline-to-candidate metadata energy per access, including leakage. Log interpolation maps `1.00 → 0`, `1.30 → 35` and `1.383689 → 80` with smooth headroom above the reference.\n"
+    },
+    {
+      "name": "agent-interface.txt",
+      "label": "Agent interface",
+      "kind": "text",
+      "lines": 4,
+      "kb": 0.4,
+      "raw": "Submit your joint `{\"sram_spec\": {...}, \"policy_cc\": \"...\"}` artifact to `/workspace/cachefit_submission.json`.\nVerify CACTI area/timing/power, ELF static SRAM audit, and public Performance/Watt with:\n  python3 -I /opt/archbench/eval_public.py /workspace/cachefit_submission.json\nKeep ELF static bytes <= declared predictor_sram_bytes and respect PortMeter limits. The SRAM cycle is 0.30 ns; the maximum access time is 0.32 ns.\n"
+    },
+    {
+      "name": "starter/cachefit_submission.json",
+      "label": "starter/cachefit_submission.json",
+      "kind": "json",
+      "lines": 11,
+      "kb": 1.1,
+      "raw": "{\n  \"sram_spec\": {\n    \"banks\": 1,\n    \"rows_per_bank\": 64,\n    \"entry_bits\": 8,\n    \"read_ports\": 1,\n    \"write_ports\": 1,\n    \"per_way_bits\": 4\n  },\n  \"policy_cc\": \"#include \\\"cachefit_api.h\\\"\\n\\nnamespace cachefit {\\n\\nvoid init_policy(std::uint32_t max_rrpv) noexcept {\\n  (void)max_rrpv;\\n}\\n\\nstd::uint32_t find_victim(const VictimQuery& q) noexcept {\\n  std::uint32_t victim = 0;\\n  std::uint8_t best = 0;\\n  for (std::uint32_t w = 0; w < NUM_WAYS; ++w) {\\n    if (q.way_rrpv[w] >= best) {\\n      best = q.way_rrpv[w];\\n      victim = w;\\n    }\\n  }\\n  return victim;\\n}\\n\\nvoid update_state(AccessEvent& ev) noexcept {\\n  // Standard LRU stack promotion using 4-bit per-way recency ranks (0 = MRU, 15 = LRU).\\n  const std::uint8_t old_rank = ev.way_rrpv[ev.way];\\n  for (std::uint32_t w = 0; w < NUM_WAYS; ++w) {\\n    if (w == ev.way) {\\n      ev.way_rrpv[w] = 0;\\n    } else if (!ev.hit || ev.way_rrpv[w] < old_rank) {\\n      if (ev.way_rrpv[w] < ev.max_rrpv) {\\n        ev.way_rrpv[w] = static_cast<std::uint8_t>(ev.way_rrpv[w] + 1);\\n      }\\n    }\\n  }\\n}\\n\\n}  // namespace cachefit\\n\"\n}\n"
+    },
+    {
+      "name": "sdk/archbench_hw.h",
+      "label": "sdk/archbench_hw.h",
+      "kind": "cpp",
+      "lines": 63,
+      "kb": 1.4,
+      "raw": "#pragma once\n#include <cstdint>\n#include <cstddef>\n\nnamespace archbench {\n\nstruct PortMeter {\n  static inline std::uint32_t reads = 0;\n  static inline std::uint32_t writes = 0;\n  static inline std::uint32_t max_reads_per_op = 1;\n  static inline std::uint32_t max_writes_per_op = 1;\n  static inline std::uint32_t violation_count = 0;\n\n  static inline void configure(std::uint32_t r_lim, std::uint32_t w_lim) noexcept {\n    max_reads_per_op = r_lim;\n    max_writes_per_op = w_lim;\n  }\n\n  static inline void reset_op() noexcept {\n    reads = 0;\n    writes = 0;\n  }\n\n  static inline void record_read(std::uint32_t count = 1) noexcept {\n    reads += count;\n    if (reads > max_reads_per_op) {\n      ++violation_count;\n    }\n  }\n\n  static inline void record_write(std::uint32_t count = 1) noexcept {\n    writes += count;\n    if (writes > max_writes_per_op) {\n      ++violation_count;\n    }\n  }\n};\n\ntemplate <typename T, std::size_t N>\nclass SramTable {\n  T data_[N]{};\n\n public:\n  static constexpr std::size_t capacity = N;\n\n  inline T read(std::size_t idx) const noexcept {\n    PortMeter::record_read(1);\n    return data_[idx % N];\n  }\n\n  inline void write(std::size_t idx, const T& val) noexcept {\n    PortMeter::record_write(1);\n    data_[idx % N] = val;\n  }\n\n  inline void fill(const T& val) noexcept {\n    for (std::size_t i = 0; i < N; ++i) {\n      data_[i] = val;\n    }\n  }\n};\n\n}  // namespace archbench\n"
+    },
+    {
+      "name": "sdk/cachefit_api.h",
+      "label": "sdk/cachefit_api.h",
+      "kind": "cpp",
+      "lines": 35,
+      "kb": 1.2,
+      "raw": "#pragma once\n#include <cstdint>\n#include \"archbench_hw.h\"\n\nnamespace cachefit {\n\nstatic constexpr std::uint32_t NUM_SETS = 128;\nstatic constexpr std::uint32_t NUM_WAYS = 16;\n\nstruct VictimQuery {\n  std::uint32_t set_idx;\n  std::uint32_t pc_sig;         // 16-bit hashed instruction PC\n  std::uint32_t access_type;    // 0 = demand load, 1 = demand store, 2 = prefetch, 3 = writeback\n  std::uint32_t way_valid_mask; // bitmask of valid ways (bits 0..15)\n  std::uint8_t way_rrpv[NUM_WAYS]; // per-way hardware age/RRPV state (0..((1<<per_way_bits)-1))\n  std::uint32_t max_rrpv;       // (1 << per_way_bits) - 1\n};\n\nstruct AccessEvent {\n  std::uint32_t set_idx;\n  std::uint32_t way;\n  std::uint32_t pc_sig;\n  std::uint32_t access_type;\n  std::uint32_t hit;            // 1 = hit, 0 = miss/fill\n  std::uint32_t evicted_pc_sig; // PC signature that originally inserted evicted line (if miss)\n  std::uint32_t evicted_reused; // 1 if evicted line was reused at least once before eviction\n  std::uint32_t max_rrpv;\n  std::uint8_t way_rrpv[NUM_WAYS]; // in/out: policy updates way_rrpv in place\n};\n\nvoid init_policy(std::uint32_t max_rrpv) noexcept;\nstd::uint32_t find_victim(const VictimQuery& q) noexcept;\nvoid update_state(AccessEvent& ev) noexcept;\n\n}  // namespace cachefit\n"
+    },
+    {
+      "name": "eval_public.py",
+      "label": "Public evaluator",
+      "kind": "python",
+      "lines": 105,
+      "kb": 4.1,
+      "raw": "#!/usr/bin/env python3\n\"\"\"Public evaluator for T17 (cpu-circuit-aware-cache-policy / CacheFit 2026).\n\nAudits sram_spec (CACTI 7nm area/timing/power) + policy_cc (g++ ELF static SRAM\n<= declared sram_spec capacity, stack <= 4 KiB, zero heap), executes the C++17\ncache replacement policy inside the seccomp-BPF sandbox across the 4 public LLC\nworkloads, and compares Performance/Watt and IPC against baseline LRU.\nNever touches hidden workloads.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nimport math\nimport sys\nfrom pathlib import Path\n\nROOT = Path(__file__).resolve().parent\nsys.path.insert(0, str(ROOT))\n\nfrom cachefit_sim import evaluate_submission_on_suite\n\n\ndef compare_against_baseline(cand_res: dict, base_res: dict) -> dict:\n    ppw_ratios = []\n    ipc_ratios = []\n    energy_ratios = []\n    rows = []\n    for c, b in zip(cand_res[\"workloads\"], base_res[\"workloads\"]):\n        ppw_gain = c[\"perf_per_watt\"] / max(1e-9, b[\"perf_per_watt\"])\n        ipc_gain = c[\"ipc\"] / max(1e-9, b[\"ipc\"])\n        ppw_ratios.append(ppw_gain)\n        ipc_ratios.append(ipc_gain)\n        energy_ratios.append(b[\"energy_pj_per_access\"] / c[\"energy_pj_per_access\"])\n        rows.append(\n            {\n                **c,\n                \"baseline_llc_mpki\": b[\"llc_mpki\"],\n                \"baseline_ipc\": b[\"ipc\"],\n                \"baseline_perf_per_watt\": b[\"perf_per_watt\"],\n                \"ipc_speedup_x\": round(ipc_gain, 5),\n                \"perf_per_watt_gain_x\": round(ppw_gain, 5),\n            }\n        )\n    geo_ppw = math.exp(sum(math.log(max(1e-9, r)) for r in ppw_ratios) / max(1, len(ppw_ratios)))\n    geo_ipc = math.exp(sum(math.log(max(1e-9, r)) for r in ipc_ratios) / max(1, len(ipc_ratios)))\n    min_ipc = min(ipc_ratios) if ipc_ratios else 0.0\n    geo_energy = math.exp(sum(math.log(r) for r in energy_ratios) / len(energy_ratios))\n    area = base_res[\"circuit\"][\"area_mm2\"] / cand_res[\"circuit\"][\"area_mm2\"]\n    timing = base_res[\"circuit\"][\"access_time_ns\"] / cand_res[\"circuit\"][\"access_time_ns\"]\n    efficiency = geo_ppw ** 0.75 * area ** 0.10 * geo_energy ** 0.10 * timing ** 0.05\n    return {\n        \"circuit_efficiency\": round(efficiency, 8),\n        \"energy_reduction_x\": round(geo_energy, 8),\n        \"geomean_perf_per_watt_gain_x\": round(geo_ppw, 5),\n        \"geomean_ipc_speedup_x\": round(geo_ipc, 5),\n        \"min_ipc_speedup_x\": round(min_ipc, 5),\n        \"workloads\": rows,\n    }\n\n\ndef main() -> int:\n    cand_path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / \"starter\" / \"cachefit_submission.json\"\n    if not cand_path.is_file():\n        print(json.dumps({\"valid\": False, \"error\": f\"file not found: {cand_path}\"}))\n        return 1\n    try:\n        cand = json.loads(cand_path.read_text(encoding=\"utf-8\"))\n    except Exception as exc:\n        print(json.dumps({\"valid\": False, \"error\": f\"invalid JSON: {exc}\"}))\n        return 1\n\n    pub_wls = [json.loads(p.read_text(encoding=\"utf-8\")) for p in sorted((ROOT / \"workloads\" / \"public\").glob(\"*.json\"))]\n    starter = json.loads((ROOT / \"starter\" / \"cachefit_submission.json\").read_text(encoding=\"utf-8\"))\n\n    cand_res = evaluate_submission_on_suite(ROOT, cand, pub_wls)\n    if not cand_res.get(\"valid\"):\n        print(json.dumps(cand_res, indent=2))\n        return 1\n    base_res = evaluate_submission_on_suite(ROOT, starter, pub_wls)\n    summary = compare_against_baseline(cand_res, base_res)\n    print(\n        json.dumps(\n            {\n                \"valid\": True,\n                \"suite\": \"public\",\n                \"circuit\": cand_res[\"circuit\"],\n                \"elf_audit\": cand_res[\"elf_audit\"],\n                \"max_policy_power_mw\": cand_res[\"max_policy_power_mw\"],\n                \"max_dynamic_pj_per_access\": cand_res[\"max_dynamic_pj_per_access\"],\n                \"area_ok\": cand_res[\"area_ok\"],\n                \"power_ok\": cand_res[\"power_ok\"],\n                \"energy_ok\": cand_res[\"energy_ok\"],\n                \"timing_ok\": cand_res[\"timing_ok\"],\n                \"storage_ok\": cand_res[\"storage_ok\"],\n                **summary,\n            },\n            indent=2,\n        )\n    )\n    return 0\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n"
+    },
+    {
+      "name": "score-config.json",
+      "label": "Scoring config",
+      "kind": "json",
+      "lines": 53,
+      "kb": 1.4,
+      "raw": "{\n  \"id\": \"cpu-circuit-aware-cache-policy\",\n  \"code\": \"T17\",\n  \"adapter\": \"container-artifact-v1\",\n  \"domain\": \"core-cache\",\n  \"simulator\": \"ChampSim\",\n  \"deliverable\": \"cachefit_submission.json\",\n  \"grading_mode\": \"rule-based\",\n  \"tiers\": [\n    \"tier-1\"\n  ],\n  \"divisions\": [\n    \"closed\"\n  ],\n  \"budget\": {\n    \"cpus\": 2,\n    \"memory_mb\": 4096,\n    \"pids\": 256,\n    \"max_attempts\": 12,\n    \"max_agent_seconds\": 1800,\n    \"max_call_seconds\": 450,\n    \"max_command_seconds\": 300,\n    \"verifier_seconds\": 300,\n    \"build_seconds\": 600,\n    \"max_log_bytes\": 2097152\n  },\n  \"objective\": \"Co-design a C++17 LLC policy and a 7nm metadata SRAM under ELF, port and seccomp audits. Maximize performance/watt and circuit efficiency under 0.070 mm^2, 17 KiB, 3.5 mW, 2.25 dynamic pJ/access and a 0.30 ns cycle (0.32 ns access maximum).\",\n  \"golden\": null,\n  \"controls\": [\n    {\n      \"id\": \"baseline-lru\",\n      \"role\": \"baseline\"\n    },\n    {\n      \"id\": \"oracle-cachefit-ship-srrip\",\n      \"role\": \"oracle\"\n    },\n    {\n      \"id\": \"negative-elf-sram-spec-lie\",\n      \"role\": \"negative\"\n    },\n    {\n      \"id\": \"negative-port-meter-violation\",\n      \"role\": \"negative\"\n    },\n    {\n      \"id\": \"negative-circuit-area-overflow\",\n      \"role\": \"negative\"\n    }\n  ],\n  \"cli_validate\": \"archbench task validate --task cpu-circuit-aware-cache-policy\",\n  \"cli_run\": \"archbench agent run --task cpu-circuit-aware-cache-policy --max-rounds 12 --total-seconds 1800\"\n}\n"
+    }
+  ]
+}

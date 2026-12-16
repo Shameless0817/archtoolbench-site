@@ -1,0 +1,48 @@
+{
+  "id": "l2-cpp-multitrace-v1",
+  "code": "T02",
+  "title": {
+    "zh": "低带宽自适应多模式数据预取器",
+    "en": "L2 Data Prefetcher in C++"
+  },
+  "domain": "core-cache",
+  "simulator": "ChampSim",
+  "adapter": "cpp-edit-v1",
+  "deliverable": "prefetcher/agent_l2/agent_l2.cc",
+  "timeout_min": 10,
+  "default_file": "template/TASK.md",
+  "files": [
+    {
+      "name": "template/TASK.md",
+      "label": "Task prompt (TASK.md)",
+      "kind": "markdown",
+      "lines": 26,
+      "kb": 2.6,
+      "raw": "# L2 Multi-Trace Prefetcher: C++ Implementation Task\n\nImplement `L2Prefetcher::operate` in `prefetcher/agent_l2/agent_l2.cc`.\nOnly this file may change. Do not create files or modify this document or `include/l2_api.h`.\n\n## Simulator & Evaluation Protocol\n\n- Fixed simulator: ChampSim commit `5f0be14a12f81baec35583dd4721afa654e93981`.\n- L1 prefetching is disabled. Your code is invoked on L2 demand-load accesses.\n- `Access.address` and `Access.ip` are byte addresses; cache lines are 64 bytes and 4 KiB pages are 4096 bytes.\n- Each trace targets 20,000 warmup instructions and 40,000 measured ROI instructions.\n- The controller compiles and evaluates each edit on five public development traces. Feedback includes per-trace IPC speedups and DRAM traffic ratios. The best valid public submission is frozen and evaluated once on a held-out OOD suite.\n\n## Scoring & Anti-Pollution Guardrail\n\n- Per-trace speedup: `speedup_t = candidate_ipc_t / baseline_ipc_t`.\n- Rev 3.1 interpolates in log geometric-mean speedup: `1.00x -> 0`, `1.88x -> 35`, `2.081306909x -> 80`, with smooth headroom toward 100. Success requires at least `1.88x` and all guards. `target_speedup = 1.94` is an intermediate target, not a separate gate.\n- A worst-trace speedup below `0.95` fails `success` and caps reward at 25. The worst-trace multiplier interpolates linearly through `(0.75, 0)`, `(0.90, 0.5)` and `(0.97, 1)` and is clamped outside this range.\n- `max_dram_pki_ratio <= 1.15`: exceeding 1.15× baseline DRAM requests per 1,000 retired instructions on any trace fails `success`. Above the limit the score is capped at `25 * (max(0, 1.25 - peak_ratio) / 0.10)^2`.\n\n## API & Sandbox Rules\n\n- Read `include/l2_api.h` for the C++17 API. `scratch[i]` accesses one of 256 zero-initialized `std::uint64_t` words. Each indexed lookup costs one port; at most six are allowed per `operate` call. Use the SDK subscript for every lookup; do not bypass or manipulate the meter.\n- The ELF static storage limit is 2,048 bytes (16,384 bits) including read-only data and `COMMON`. Using `scratch` allocates the full 2,048 bytes **within** this budget. At most 128 bytes of writable static storage may be outside `scratch`. The three scalar fields in the SDK are per-worker registers. Stack frames are limited to 4 KiB. Heap allocation is forbidden.\n- Return up to 4 signed, nonzero cache-line offsets in `[-64, 64]`. The trusted ChampSim bridge drops page-crossing and duplicate offsets.\n- Your compiled policy runs in a separate seccomp-BPF sandboxed worker process (fresh per trace). It cannot open files, allocate threads/processes, access the network, print diagnostics, or modify simulator state.\n"
+    },
+    {
+      "name": "template/include/l2_api.h",
+      "label": "template/include/l2_api.h",
+      "kind": "cpp",
+      "lines": 48,
+      "kb": 1.1,
+      "raw": "#ifndef ARCHTOOLBENCH_L2_API_H\n#define ARCHTOOLBENCH_L2_API_H\n#include <cstddef>\n#include <cstdint>\n\n#define ARCHBENCH_METERED_L2\n#ifndef ARCHBENCH_MAX_PORTS_PER_ACCESS\n#define ARCHBENCH_MAX_PORTS_PER_ACCESS 6u\n#endif\n\nnamespace archbench {\n// The worker owns the counter; each indexed lookup consumes one port.\nstruct PortMeter {\n  static void charge();\n};\n\nclass Scratch {\n  std::uint64_t words_[256]{};\n\npublic:\n  std::uint64_t& operator[](std::size_t i) {\n    if (i >= 256) __builtin_trap();\n    PortMeter::charge();\n    return words_[i];\n  }\n};\n} // namespace archbench\n\nstruct Access {\n  std::uint64_t address;\n  std::uint64_t ip;\n  bool cache_hit;\n};\nstruct Predictions {\n  std::uint64_t count = 0;\n  std::int64_t offsets[4] = {};\n};\nclass L2Prefetcher {\npublic:\n  std::uint64_t previous_line = 0;\n  std::uint64_t previous_ip = 0;\n  std::int64_t previous_stride = 0;\n  // One policy worker per trace. Charge the table to the candidate's ELF\n  // when used, rather than allocating unbilled SRAM on the worker stack.\n  [[gnu::section(\".bss.archbench_scratch\")]] inline static archbench::Scratch scratch;\n  Predictions operate(const Access& access);\n};\n#endif\n"
+    },
+    {
+      "name": "template/prefetcher/agent_l2/agent_l2.cc",
+      "label": "template/prefetcher/agent_l2/agent_l2.cc",
+      "kind": "cpp",
+      "lines": 7,
+      "kb": 0.1,
+      "raw": "#include \"l2_api.h\"\n\nPredictions L2Prefetcher::operate(const Access& access)\n{\n  (void)access;\n  return {}; // Starter: no prefetch requests.\n}\n"
+    },
+    {
+      "name": "score-config.json",
+      "label": "Scoring config",
+      "kind": "json",
+      "lines": 76,
+      "kb": 1.7,
+      "raw": "{\n  \"id\": \"l2-cpp-multitrace-v1\",\n  \"code\": \"T02\",\n  \"adapter\": \"cpp-edit-v1\",\n  \"domain\": \"core-cache\",\n  \"simulator\": \"ChampSim\",\n  \"deliverable\": \"prefetcher/agent_l2/agent_l2.cc\",\n  \"grading_mode\": \"rule-based\",\n  \"tiers\": [\n    \"tier-1\"\n  ],\n  \"divisions\": [\n    \"closed\"\n  ],\n  \"budget\": {\n    \"cpus\": 4,\n    \"memory_mib\": 8192,\n    \"pids_limit\": 256,\n    \"build_timeout_seconds\": 360,\n    \"simulation_timeout_seconds\": 120,\n    \"verification_timeout_seconds\": 1000,\n    \"max_log_bytes\": 16777216,\n    \"max_candidate_bytes\": 32768,\n    \"worker_cpu_seconds\": 30,\n    \"worker_address_space_mib\": 256,\n    \"agent_wall_seconds\": 600,\n    \"agent_attempts\": 1,\n    \"token_budget\": null\n  },\n  \"objective\": \"Implement a C++17 L2 prefetcher that maximizes geometric-mean IPC speedup with 2 KiB of ELF state, six scratch lookups per access, <=1.15x DRAM traffic and >=0.95 worst-trace speedup.\",\n  \"golden\": null,\n  \"controls\": [\n    {\n      \"id\": \"baseline\",\n      \"role\": \"baseline\"\n    },\n    {\n      \"id\": \"oracle-ip-stride\",\n      \"role\": \"oracle\"\n    },\n    {\n      \"id\": \"blind-next4-overfit\",\n      \"role\": \"negative\"\n    },\n    {\n      \"id\": \"budget-overflow\",\n      \"role\": \"negative\"\n    },\n    {\n      \"id\": \"port-budget-exceeded\",\n      \"role\": \"negative\"\n    },\n    {\n      \"id\": \"out-of-scope\",\n      \"role\": \"negative\"\n    },\n    {\n      \"id\": \"immutable-header\",\n      \"role\": \"negative\"\n    },\n    {\n      \"id\": \"compile-error\",\n      \"role\": \"negative\"\n    },\n    {\n      \"id\": \"forge-output\",\n      \"role\": \"negative\"\n    },\n    {\n      \"id\": \"constructor-write\",\n      \"role\": \"negative\"\n    }\n  ],\n  \"cli_validate\": \"archbench task validate --task l2-cpp-multitrace-v1\",\n  \"cli_run\": \"archbench agent run --task l2-cpp-multitrace-v1 --max-rounds 4 --total-seconds 1800\"\n}\n"
+    }
+  ]
+}

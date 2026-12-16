@@ -1,0 +1,72 @@
+{
+  "id": "cpu-prefetch-ocp-coordination",
+  "code": "T15",
+  "title": {
+    "zh": "预取器与片外预测器在线协同控制（Athena · L3 已上线）",
+    "en": "Online Prefetcher & Off-Chip Predictor Coordination"
+  },
+  "domain": "core-cache",
+  "simulator": "ChampSim",
+  "adapter": "container-artifact-v1",
+  "deliverable": "athena_controller.cc",
+  "timeout_min": 30,
+  "default_file": "instruction.md",
+  "files": [
+    {
+      "name": "instruction.md",
+      "label": "Task prompt (instruction.md)",
+      "kind": "markdown",
+      "lines": 38,
+      "kb": 2.4,
+      "raw": "# T15 · Online Prefetcher + Off-Chip Predictor (OCP) Coordination (`cpu-prefetch-ocp-coordination`, L3)\n\n## Objective\n\nImplement `AthenaCoordinator` in `/workspace/athena_controller.cc` (using `#include \"athena_api.h\"`) to select `(pf_degree ∈ {0..3}, ocp_enable ∈ {0, 1})` each epoch from hardware telemetry.\n\n## C++17 API Contract (`sdk/athena_api.h`)\n\n```cpp\n#include \"athena_api.h\"\n\nvoid AthenaCoordinator::initialize();\nCoordAction AthenaCoordinator::select_action(const EpochTelemetry& ev);\n```\n\n- **`EpochTelemetry` fields**: `epoch_id`, `ipc_x1000`, `llc_mpki_x100`, `branch_mpki_x100`, `pf_acc_pct`, `pf_cov_pct`, `ocp_acc_pct`, `ocp_cov_pct`, `dram_bw_pct`, `prev_pf_degree` (`0..3`), `prev_ocp_enable` (`0..1`).\n- **`CoordAction` return value**: `{pf_degree ∈ 0..3, ocp_enable ∈ 0..1}`.\n- **Starter baseline**: static always-on `(pf_degree = 3, ocp_enable = 1)`.\n\n## Hard Hardware Constraints\n\n- Combined ELF static storage (`.bss + .data + .rodata + .tdata + .tbss + COMMON`): **≤ 8 KiB (`8,192` bytes)**. Store persistent tables in `archbench::TrackedTable<...>`.\n- Per-epoch SRAM lookup ports (`archbench::PortMeter`): **≤ 16 ports / epoch** (direct `PortMeter` manipulation or unmetered static arrays `> 128 B` are rejected).\n- Stack frame: **≤ 4 KiB** (`-Werror=frame-larger-than=4096`), zero heap allocation, isolated worker subprocess.\n- Every raw workload IPC speedup must reach `0.95`. A violation fails and caps the score at 25 before applying a linear multiplier from zero at `0.80` to one at `0.95`.\n\n## Public Development Tools\n\n- Offline compile, ELF, port, and sandbox check:\n  `python3 -I /opt/athenabench/eval_public.py --check --controller /workspace/athena_controller.cc`\n- Run public evaluation:\n  `python3 -I /opt/athenabench/eval_public.py --controller /workspace/athena_controller.cc`\n\n## Hidden Scoring (`grade.py`)\n\nThe held-out suite runs once. Let `G` be geometric-mean IPC speedup, `D` the geometric mean of candidate-to-baseline mean DRAM requests per thousand instructions, and `S` the audited static bytes. The efficiency ratio is `R = G * D^-0.30 * ((2048+S_base)/(2048+S))^0.08`.\n\n`NHC_log = log(R)/log(R_reference)` maps the starter to 0 points, `0.65` to 35 and the measured reference to 80, with smooth headroom toward 100. Passing requires both `NHC_log >= 0.65` and at least `0.65` of the log IPC gain of a per-epoch IPC oracle. A shortfall on the latter caps the score at 34.5 and scales it by the fraction of that threshold met.\n"
+    },
+    {
+      "name": "agent-interface.txt",
+      "label": "Agent interface",
+      "kind": "text",
+      "lines": 4,
+      "kb": 0.4,
+      "raw": "Task: cpu-prefetch-ocp-coordination (T15, Difficulty L3 — Athena HPCA 2026)\nDeliverable: /workspace/athena_controller.cc (<= 8 KiB ELF static SRAM, <= 16 ports/epoch, zero heap)\nPublic check: python3 -I /opt/athenabench/eval_public.py --check --controller /workspace/athena_controller.cc\nPublic eval:  python3 -I /opt/athenabench/eval_public.py --controller /workspace/athena_controller.cc\n"
+    },
+    {
+      "name": "starter/athena_controller.cc",
+      "label": "starter/athena_controller.cc",
+      "kind": "cpp",
+      "lines": 11,
+      "kb": 0.3,
+      "raw": "#include \"athena_api.h\"\n\n// Starter baseline: Naive always-on prefetcher (HIGH degree=3) + OCP enabled.\n// Degrades severely on prefetcher-adverse and bandwidth-saturated phases.\n\nvoid AthenaCoordinator::initialize() {}\n\nCoordAction AthenaCoordinator::select_action(const EpochTelemetry&)\n{\n  return CoordAction{3u, 1u};\n}\n"
+    },
+    {
+      "name": "sdk/archbench_hw.h",
+      "label": "sdk/archbench_hw.h",
+      "kind": "cpp",
+      "lines": 120,
+      "kb": 3.1,
+      "raw": "#ifndef ARCHTOOLBENCH_HW_H\n#define ARCHTOOLBENCH_HW_H\n\n#include <cstddef>\n#include <cstdint>\n#include <type_traits>\n\n#ifndef ARCHBENCH_MAX_STATE_BITS\n#define ARCHBENCH_MAX_STATE_BITS (416ULL * 1024ULL * 8ULL)\n#endif\n\n#ifndef ARCHBENCH_MAX_PORTS_PER_ACCESS\n#define ARCHBENCH_MAX_PORTS_PER_ACCESS 16u\n#endif\n\nnamespace archbench\n{\nnamespace detail\n{\nstruct PortState {\n  std::uint32_t used = 0;\n  std::uint32_t limit = ARCHBENCH_MAX_PORTS_PER_ACCESS;\n  bool init_phase = false;\n  bool overflowed = false;\n};\n\ninline PortState& port_state() noexcept\n{\n  static PortState state{};\n  return state;\n}\n\n[[noreturn]] inline void hard_trap() noexcept\n{\n  __builtin_trap();\n}\n} // namespace detail\n\nclass PortMeter\n{\npublic:\n  static inline void set_init_phase(bool active) noexcept { detail::port_state().init_phase = active; }\n\n  static inline void reset(std::uint32_t limit = ARCHBENCH_MAX_PORTS_PER_ACCESS) noexcept\n  {\n    auto& st = detail::port_state();\n    st.used = 0;\n    st.limit = limit;\n    st.init_phase = false;\n    st.overflowed = false;\n  }\n\n  static inline void charge(std::uint32_t ports = 1u) noexcept\n  {\n    auto& st = detail::port_state();\n    if (st.init_phase) {\n      return;\n    }\n    st.used += ports;\n    if (st.used > st.limit) {\n      st.overflowed = true;\n      // Always trap even under -O3 -DNDEBUG so port-budget violations cannot be stripped.\n      detail::hard_trap();\n    }\n  }\n\n  static inline std::uint32_t used() noexcept { return detail::port_state().used; }\n  static inline bool exceeded() noexcept { return detail::port_state().overflowed; }\n};\n\ntemplate <typename T, std::size_t NumEntries, std::size_t LogicalBitsPerEntry = sizeof(T) * 8>\nclass TrackedTable\n{\n  static_assert(NumEntries > 0, \"TrackedTable NumEntries must be positive\");\n  static_assert(LogicalBitsPerEntry > 0 && LogicalBitsPerEntry <= sizeof(T) * 8, \"Invalid LogicalBitsPerEntry\");\n  static_assert(NumEntries <= (ARCHBENCH_MAX_STATE_BITS / LogicalBitsPerEntry),\n                \"STATE_BIT_BUDGET_EXCEEDED: TrackedTable exceeds ARCHBENCH_MAX_STATE_BITS\");\n  static_assert(std::is_trivially_copyable_v<T>, \"TrackedTable element type must be trivially copyable\");\n\n  T data_[NumEntries]{};\n\npublic:\n  static constexpr std::size_t kEntries = NumEntries;\n  static constexpr std::size_t kBitsPerEntry = LogicalBitsPerEntry;\n  static constexpr std::size_t kTotalBits = NumEntries * LogicalBitsPerEntry;\n  static constexpr std::size_t kTotalBytes = sizeof(T) * NumEntries;\n\n  inline T read(std::size_t idx) const noexcept\n  {\n    PortMeter::charge(1u);\n    return data_[idx % NumEntries];\n  }\n\n  inline void write(std::size_t idx, const T& val) noexcept\n  {\n    PortMeter::charge(1u);\n    data_[idx % NumEntries] = val;\n  }\n\n  inline void fill_init(const T& val) noexcept\n  {\n    if (!detail::port_state().init_phase) {\n      detail::hard_trap();\n    }\n    for (std::size_t i = 0; i < NumEntries; ++i) {\n      data_[i] = val;\n    }\n  }\n\n  inline T& mut_init(std::size_t idx) noexcept\n  {\n    if (!detail::port_state().init_phase) {\n      detail::hard_trap();\n    }\n    return data_[idx % NumEntries];\n  }\n};\n} // namespace archbench\n\n#endif\n"
+    },
+    {
+      "name": "sdk/athena_api.h",
+      "label": "sdk/athena_api.h",
+      "kind": "cpp",
+      "lines": 33,
+      "kb": 1.1,
+      "raw": "#ifndef ARCHTOOLBENCH_ATHENA_API_H\n#define ARCHTOOLBENCH_ATHENA_API_H\n\n#include <cstdint>\n#include \"archbench_hw.h\"\n\nstruct EpochTelemetry {\n  std::uint32_t epoch_id;\n  std::uint32_t ipc_x1000;          // Previous epoch measured IPC * 1000\n  std::uint32_t llc_mpki_x100;      // Previous epoch LLC demand MPKI * 100\n  std::uint32_t branch_mpki_x100;   // Previous epoch branch mispredict MPKI * 100 (phase confounder!)\n  std::uint32_t pf_acc_pct;         // Prefetcher accuracy 0..100\n  std::uint32_t pf_cov_pct;         // Prefetcher coverage 0..100\n  std::uint32_t ocp_acc_pct;        // Off-chip predictor (OCP) precision 0..100\n  std::uint32_t ocp_cov_pct;        // Off-chip predictor (OCP) recall 0..100\n  std::uint32_t dram_bw_pct;        // DRAM bus utilization 0..100\n  std::uint32_t prev_pf_degree;     // 0=OFF, 1=LOW, 2=MED, 3=HIGH\n  std::uint32_t prev_ocp_enable;    // 0=OFF, 1=ON\n};\n\nstruct CoordAction {\n  std::uint32_t pf_degree = 2;      // 0..3\n  std::uint32_t ocp_enable = 1;     // 0..1\n};\n\nclass AthenaCoordinator\n{\npublic:\n  void initialize();\n  CoordAction select_action(const EpochTelemetry& ev);\n};\n\n#endif\n"
+    },
+    {
+      "name": "eval_public.py",
+      "label": "Public evaluator",
+      "kind": "python",
+      "lines": 57,
+      "kb": 2.6,
+      "raw": "\"\"\"Public checker and evaluator for T15 cpu-prefetch-ocp-coordination (Athena, HPCA 2026).\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport json\nimport sys\nimport tempfile\nfrom pathlib import Path\n\n_HERE = str(Path(__file__).resolve().parent)\nif _HERE not in sys.path:\n    sys.path.insert(0, _HERE)\n\nfrom athena_sim import compile_controller, compute_oracle_ipc, compute_suite_score, run_workload\n\n\ndef main() -> int:\n    p = argparse.ArgumentParser()\n    p.add_argument(\"--check\", action=\"store_true\")\n    p.add_argument(\"--controller\", default=\"/workspace/athena_controller.cc\")\n    p.add_argument(\"--workloads\", default=\"/opt/athenabench/workloads/public\")\n    p.add_argument(\"--baseline\", default=\"/opt/athenabench/starter/athena_controller.cc\")\n    p.add_argument(\"--task-root\", default=\"/opt/athenabench\")\n    p.add_argument(\"--sandbox\", default=\"/opt/athenabench/sandbox\")\n    a = p.parse_args()\n\n    try:\n        with tempfile.TemporaryDirectory(prefix=\"t15-pub-\") as td:\n            tmp = Path(td)\n            cand_bin, audit = compile_controller(Path(a.controller), tmp / \"cand\", task_root=Path(a.task_root), sandbox_bin=Path(a.sandbox))\n            if a.check:\n                print(json.dumps({\"compatible\": True, \"static_bytes\": audit[\"total_static_bytes\"]}))\n                return 0\n            base_bin, base_audit = compile_controller(Path(a.baseline), tmp / \"base\", task_root=Path(a.task_root), sandbox_bin=Path(a.sandbox))\n            base_ipcs, cand_ipcs, oracle_ipcs, dram_ratios = {}, {}, {}, {}\n            for wf in sorted(Path(a.workloads).glob(\"*.json\")):\n                wl = json.loads(wf.read_text(encoding=\"utf-8\"))\n                rb = run_workload(wl, Path(a.sandbox), base_bin)\n                rc = run_workload(wl, Path(a.sandbox), cand_bin)\n                base_ipcs[wf.stem] = rb[\"ipc\"]\n                cand_ipcs[wf.stem] = rc[\"ipc\"]\n                dram_ratios[wf.stem] = rc[\"mean_dram_mpki\"] / rb[\"mean_dram_mpki\"]\n                oracle_ipcs[wf.stem] = compute_oracle_ipc(wl)\n            score = compute_suite_score(\n                cand_ipcs, base_ipcs, oracle_ipcs, dram_ratios=dram_ratios,\n                candidate_state_bytes=audit[\"total_static_bytes\"],\n                baseline_state_bytes=base_audit[\"total_static_bytes\"],\n            )\n            print(json.dumps({\"compatible\": True, \"hardware_audit\": audit, \"score\": score, \"dram_ratios\": dram_ratios}, indent=2))\n            return 0\n    except Exception as exc:\n        print(json.dumps({\"compatible\": False, \"error\": f\"{type(exc).__name__}: {exc}\"}))\n        return 2\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n"
+    },
+    {
+      "name": "score-config.json",
+      "label": "Scoring config",
+      "kind": "json",
+      "lines": 63,
+      "kb": 1.6,
+      "raw": "{\n  \"id\": \"cpu-prefetch-ocp-coordination\",\n  \"code\": \"T15\",\n  \"adapter\": \"container-artifact-v1\",\n  \"domain\": \"core-cache\",\n  \"simulator\": \"ChampSim\",\n  \"deliverable\": \"athena_controller.cc\",\n  \"grading_mode\": \"rule-based\",\n  \"tiers\": [\n    \"tier-1\",\n    \"tier-4\"\n  ],\n  \"divisions\": [\n    \"closed\"\n  ],\n  \"budget\": {\n    \"cpus\": 2,\n    \"memory_mb\": 4096,\n    \"pids\": 256,\n    \"max_attempts\": 30,\n    \"max_agent_seconds\": 1800,\n    \"max_call_seconds\": 450,\n    \"max_command_seconds\": 300,\n    \"verifier_seconds\": 300,\n    \"build_seconds\": 600,\n    \"max_log_bytes\": 16777216,\n    \"token_hard_limit\": null\n  },\n  \"objective\": \"Implement a C++17 online prefetcher and off-chip predictor coordinator with <=8 KiB ELF static storage, <=16 ports/epoch, <=4 KiB stack frame, zero heap and seccomp-BPF isolation. Maximize IPC and efficiency in DRAM traffic and storage with NHC_log and IPC headroom capture >=0.65 and worst-workload speedup >=0.95x.\",\n  \"golden\": null,\n  \"controls\": [\n    {\n      \"id\": \"agent-isolation\",\n      \"role\": \"isolation\"\n    },\n    {\n      \"id\": \"command-timeout\",\n      \"role\": \"timeout\"\n    },\n    {\n      \"id\": \"baseline\",\n      \"role\": \"baseline\"\n    },\n    {\n      \"id\": \"oracle\",\n      \"role\": \"oracle\"\n    },\n    {\n      \"id\": \"budget-overflow\",\n      \"role\": \"negative\"\n    },\n    {\n      \"id\": \"heap-allocation\",\n      \"role\": \"negative\"\n    },\n    {\n      \"id\": \"port-budget-exceeded\",\n      \"role\": \"negative\"\n    }\n  ],\n  \"cli_validate\": \"archbench task validate --task cpu-prefetch-ocp-coordination\",\n  \"cli_run\": \"archbench agent run --task cpu-prefetch-ocp-coordination --max-rounds 12 --total-seconds 1800\"\n}\n"
+    }
+  ]
+}

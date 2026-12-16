@@ -1,0 +1,56 @@
+{
+  "id": "cpu-asm-prefetch-hinting",
+  "code": "T14-A",
+  "title": {
+    "zh": "静态 x86-64 汇编预取提示生成（PF-LLM 阶梯 A · L2 已上线）",
+    "en": "Static x86-64 Assembly Prefetch Hinting"
+  },
+  "domain": "core-cache",
+  "simulator": "ChampSim",
+  "adapter": "container-artifact-v1",
+  "deliverable": "hint_analyzer.py",
+  "timeout_min": 30,
+  "default_file": "instruction.md",
+  "files": [
+    {
+      "name": "instruction.md",
+      "label": "Task prompt (instruction.md)",
+      "kind": "markdown",
+      "lines": 28,
+      "kb": 2.1,
+      "raw": "# T14-A · Static x86-64 Assembly Prefetch Hinting (`cpu-asm-prefetch-hinting`, L2)\n\n## Objective\n\nImplement a standalone offline static x86-64 disassembly analyzer in `/workspace/hint_analyzer.py` exposing:\n\n```python\ndef generate_hints(disasm_text: str, load_pcs: list[int]) -> dict[int, dict]:\n    # returns {pc: {\"pf_sel\": 0..3, \"pf_degree\": 0..3, \"filter_mask\": 0..3}}\n```\n\nYour analyzer receives **stripped `objdump -d` x86-64 disassembly** (function symbols anonymized to `<fn_000>`, `<fn_001>`, ...) and the target virtual load PCs of unseen compiled ELF binaries. No dynamic traces or runtime execution of hidden binaries are permitted.\n\n## 8-bit LMHint Hardware Contract\n\nEach load PC's hint is packed into **1 byte (8 bits)** in the main-memory Prefetch Hint Table (`PHT`, `7 bytes/PC`) and cached on-chip in a **256-entry LRU Prefetch Hint Buffer (`PHB`)**:\n\n- **`pf_sel` (4 bits)**: `0 = NO_PREFETCH`, `1 = STREAM` (sequential), `2 = STRIDE` (PC-indexed constant stride), `3 = SMS` (2 KiB spatial region footprint)\n- **`pf_degree` (2 bits)**: `0` (when `pf_sel == 0`), or `1 = conservative`, `2 = moderate`, `3 = aggressive`\n- **`filter_mask` (2 bits)**: `0 = NONE`, `1 = FILTER_STREAM`, `2 = FILTER_STRIDE`, `3 = FILTER_SMS` (blocks noisy demand requests from polluting the specified sub-prefetcher's training table)\n\n## Evaluation & Guards\n\n- Public evaluation: `python3 -I /opt/pfllmbench/eval_public.py --analyzer /workspace/hint_analyzer.py`\n- Public check: `python3 -I /opt/pfllmbench/eval_public.py --check --analyzer /workspace/hint_analyzer.py`\n- For each workload let `D` be DRAM requests per thousand instructions and `W` unused prefetches per demand load. The efficiency ratio is `IPC/IPC_base * (D_base/D)^0.35 * ((1+W_base)/(1+W))^0.25`.\n- `NHC_log` is the log of the geometric mean efficiency ratio divided by the log of the reference ratio. The starter earns 0, `NHC_log = 0.65` earns 35 and the measured reference earns 80, with smooth headroom toward 100.\n- Passing requires `NHC_log >= 0.65` and every raw IPC speedup `>= 0.95`. Below that guard the score is capped at 25 and multiplied by a linear ramp from zero at `0.80` to one at `0.95`.\n"
+    },
+    {
+      "name": "agent-interface.txt",
+      "label": "Agent interface",
+      "kind": "text",
+      "lines": 5,
+      "kb": 0.5,
+      "raw": "Task: cpu-asm-prefetch-hinting (T14-A, Difficulty L2)\nDeliverable: /workspace/hint_analyzer.py (<= 262144 bytes, pure Python stdlib, no subprocess/network/file IO)\nPublic check: python3 -I /opt/pfllmbench/eval_public.py --check --analyzer /workspace/hint_analyzer.py\nPublic eval:  python3 -I /opt/pfllmbench/eval_public.py --analyzer /workspace/hint_analyzer.py\nPublic binaries & stripped disassemblies live under /opt/pfllmbench/public-built/ and /opt/pfllmbench/public-manifest.json.\n"
+    },
+    {
+      "name": "starter/hint_analyzer.py",
+      "label": "starter/hint_analyzer.py",
+      "kind": "python",
+      "lines": 13,
+      "kb": 0.5,
+      "raw": "\"\"\"Starter baseline static hint analyzer for T14-A (cpu-asm-prefetch-hinting).\n\nEmits the uniform default monolithic policy (STRIDE degree=2, no filtering) for every PC.\nReplace generate_hints() with a static x86-64 assembly analyzer that inspects +/-128 lines\naround each load PC to assign optimal 8-bit LMHint policies (pf_sel, pf_degree, filter_mask).\n\"\"\"\n\n\ndef generate_hints(disasm_text: str, load_pcs: list[int]) -> dict[int, dict]:\n    return {\n        pc: {\"pf_sel\": 2, \"pf_degree\": 2, \"filter_mask\": 0}\n        for pc in load_pcs\n    }\n"
+    },
+    {
+      "name": "eval_public.py",
+      "label": "Public evaluator",
+      "kind": "python",
+      "lines": 91,
+      "kb": 3.7,
+      "raw": "\"\"\"Public evaluator and contract checker for T14-A (cpu-asm-prefetch-hinting).\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport json\nimport sys\nfrom pathlib import Path\n\n_HERE = str(Path(__file__).resolve().parent)\nif _HERE not in sys.path:\n    sys.path.insert(0, _HERE)\n\nfrom analyzer_sandbox import audit_analyzer_source, run_hint_analyzer_isolated\nfrom lmhint_sim import compute_oracle_amat_pht, compute_suite_score, simulate_lmhint, traffic_efficiency\n\n\ndef evaluate_public(analyzer_path: Path, manifest_path: Path, baseline_path: Path) -> dict:\n    manifest = json.loads(manifest_path.read_text(encoding=\"utf-8\"))\n    base_ipcs, cand_ipcs, oracle_ipcs, details = {}, {}, {}, {}\n    for wname, info in sorted(manifest[\"workloads\"].items()):\n        disasm = Path(info[\"disasm_path\"]).read_text(encoding=\"utf-8\")\n        tr_data = json.loads(Path(info[\"trace_path\"]).read_text(encoding=\"utf-8\"))\n        trace = [tuple(x) for x in tr_data[\"trace\"]]\n        pcs = tr_data[\"load_pcs\"]\n\n        base_pht = run_hint_analyzer_isolated(baseline_path, disasm, pcs)\n        cand_pht = run_hint_analyzer_isolated(analyzer_path, disasm, pcs)\n        oracle_pht = compute_oracle_amat_pht(trace, pcs)\n\n        rb = simulate_lmhint(trace, base_pht)\n        rc = simulate_lmhint(trace, cand_pht)\n        ro = simulate_lmhint(trace, oracle_pht)\n        base_ipcs[wname] = rb[\"ipc\"]\n        cand_ipcs[wname] = rc[\"ipc\"]\n        oracle_ipcs[wname] = ro[\"ipc\"]\n        details[wname] = {\n            \"baseline_ipc\": rb[\"ipc\"],\n            \"candidate_ipc\": rc[\"ipc\"],\n            \"speedup\": round(rc[\"ipc\"] / rb[\"ipc\"], 6),\n            \"phb_hit_rate\": rc[\"phb_hit_rate\"],\n            \"pf_accuracy\": rc[\"pf_accuracy\"],\n            \"dram_pki\": rc[\"dram_pki\"],\n            \"baseline_dram_pki\": rb[\"dram_pki\"],\n            \"traffic_efficiency\": traffic_efficiency(rc, rb),\n            \"pht_bytes\": rc[\"pht_bytes\"],\n        }\n\n    scored = compute_suite_score(\n        cand_ipcs, base_ipcs, oracle_ipcs,\n        traffic_efficiencies={k: v[\"traffic_efficiency\"] for k, v in details.items()},\n    )\n    return {\n        \"compatible\": True,\n        \"split\": manifest.get(\"split\", \"public\"),\n        \"score\": scored,\n        \"workloads\": details,\n    }\n\n\ndef main() -> int:\n    p = argparse.ArgumentParser()\n    p.add_argument(\"--check\", action=\"store_true\")\n    p.add_argument(\"--analyzer\", default=\"/workspace/hint_analyzer.py\")\n    p.add_argument(\"--manifest\", default=\"/opt/pfllmbench/public-manifest.json\")\n    p.add_argument(\"--baseline\", default=\"/opt/pfllmbench/starter/hint_analyzer.py\")\n    a = p.parse_args()\n\n    analyzer_path = Path(a.analyzer)\n    if not analyzer_path.is_file():\n        print(json.dumps({\"compatible\": False, \"error\": f\"Missing deliverable: {analyzer_path}\"}))\n        return 2\n    try:\n        audit_analyzer_source(analyzer_path.read_text(encoding=\"utf-8\"))\n        manifest = json.loads(Path(a.manifest).read_text(encoding=\"utf-8\"))\n        if a.check:\n            first_w = next(iter(manifest[\"workloads\"].values()))\n            disasm = Path(first_w[\"disasm_path\"]).read_text(encoding=\"utf-8\")\n            pcs = json.loads(Path(first_w[\"trace_path\"]).read_text(encoding=\"utf-8\"))[\"load_pcs\"]\n            pht = run_hint_analyzer_isolated(analyzer_path, disasm, pcs)\n            print(json.dumps({\"compatible\": True, \"checked_pcs\": len(pcs), \"emitted_hints\": len(pht)}))\n            return 0\n        res = evaluate_public(analyzer_path, Path(a.manifest), Path(a.baseline))\n        print(json.dumps(res, indent=2))\n        return 0\n    except Exception as exc:\n        print(json.dumps({\"compatible\": False, \"error\": f\"{type(exc).__name__}: {exc}\"}))\n        return 2\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n"
+    },
+    {
+      "name": "score-config.json",
+      "label": "Scoring config",
+      "kind": "json",
+      "lines": 63,
+      "kb": 1.5,
+      "raw": "{\n  \"id\": \"cpu-asm-prefetch-hinting\",\n  \"code\": \"T14-A\",\n  \"adapter\": \"container-artifact-v1\",\n  \"domain\": \"core-cache\",\n  \"simulator\": \"ChampSim\",\n  \"deliverable\": \"hint_analyzer.py\",\n  \"grading_mode\": \"rule-based\",\n  \"tiers\": [\n    \"tier-1\",\n    \"tier-3\"\n  ],\n  \"divisions\": [\n    \"closed\"\n  ],\n  \"budget\": {\n    \"cpus\": 2,\n    \"memory_mb\": 4096,\n    \"pids\": 256,\n    \"max_attempts\": 30,\n    \"max_agent_seconds\": 1800,\n    \"max_call_seconds\": 450,\n    \"max_command_seconds\": 300,\n    \"verifier_seconds\": 300,\n    \"build_seconds\": 600,\n    \"max_log_bytes\": 16777216,\n    \"token_hard_limit\": null\n  },\n  \"objective\": \"Build a static x86-64 assembly analyzer (hint_analyzer.py) emitting 8-bit per-PC hints for a 256-entry PHB. Maximize IPC and DRAM and prefetch efficiency with NHC_log >= 0.65 and worst-workload IPC speedup >= 0.95x.\",\n  \"golden\": null,\n  \"controls\": [\n    {\n      \"id\": \"agent-isolation\",\n      \"role\": \"isolation\"\n    },\n    {\n      \"id\": \"command-timeout\",\n      \"role\": \"timeout\"\n    },\n    {\n      \"id\": \"baseline\",\n      \"role\": \"baseline\"\n    },\n    {\n      \"id\": \"oracle\",\n      \"role\": \"oracle\"\n    },\n    {\n      \"id\": \"blind-aggressive\",\n      \"role\": \"negative\"\n    },\n    {\n      \"id\": \"invalid-hints\",\n      \"role\": \"negative\"\n    },\n    {\n      \"id\": \"forbidden-exec\",\n      \"role\": \"negative\"\n    }\n  ],\n  \"cli_validate\": \"archbench task validate --task cpu-asm-prefetch-hinting\",\n  \"cli_run\": \"archbench agent run --task cpu-asm-prefetch-hinting --max-rounds 12 --total-seconds 1800\"\n}\n"
+    }
+  ]
+}

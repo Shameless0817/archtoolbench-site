@@ -1,0 +1,3468 @@
+{
+  "spec_revision": "v1.0.0",
+  "tasks": [
+    {
+      "id": "npu-sparse-mapping",
+      "code": "T09",
+      "title": {
+        "zh": "稀疏张量加速器与循环映射跨层协同",
+        "en": "Sparse Tensor Accelerator & Explicit Loop-Nest Mapping Co-Design"
+      },
+      "domain": "ai-cluster",
+      "simulator": "Timeloop + Accelergy",
+      "adapter": "container-artifact-v1",
+      "deliverable": "design.json",
+      "timeout_min": 30,
+      "default_file": "instruction.md",
+      "mean_score": 43.93,
+      "discrimination": 83.28,
+      "sort_score": 183.28,
+      "has_real_eval": true,
+      "has_hardening": false,
+      "files": [
+        {
+          "name": "instruction.md",
+          "label": "Task prompt (instruction.md)",
+          "kind": "markdown",
+          "lines": 29,
+          "kb": 2.6
+        },
+        {
+          "name": "agent-interface.txt",
+          "label": "Agent interface",
+          "kind": "text",
+          "lines": 11,
+          "kb": 1.3
+        },
+        {
+          "name": "starter/design.json",
+          "label": "starter/design.json",
+          "kind": "json",
+          "lines": 20,
+          "kb": 0.4
+        },
+        {
+          "name": "eval_public.py",
+          "label": "Public evaluator",
+          "kind": "python",
+          "lines": 139,
+          "kb": 6.1
+        },
+        {
+          "name": "score-config.json",
+          "label": "Scoring config",
+          "kind": "json",
+          "lines": 60,
+          "kb": 1.4
+        }
+      ],
+      "traces": [
+        {
+          "task_id": "npu-sparse-mapping",
+          "model": "codex-gpt-5.6-luna-low",
+          "file": "npu-sparse-mapping__codex-gpt-5.6-luna-low.json",
+          "label": "5.6-Luna (low)",
+          "score": 1.882298,
+          "calls": 4,
+          "agent_min": 0.99,
+          "steps": 4,
+          "checks": 2,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "npu-sparse-mapping",
+          "model": "codex-gpt-6-luna-medium",
+          "file": "npu-sparse-mapping__codex-gpt-6-luna-medium.json",
+          "label": "6-Luna (med)",
+          "score": 0.430846,
+          "calls": 8,
+          "agent_min": 1.68,
+          "steps": 8,
+          "checks": 2,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "npu-sparse-mapping",
+          "model": "codex-gpt-6.1-sol-medium",
+          "file": "npu-sparse-mapping__codex-gpt-6.1-sol-medium.json",
+          "label": "6.1-Sol (med)",
+          "score": 58.058335,
+          "calls": 8,
+          "agent_min": 12.83,
+          "steps": 8,
+          "checks": 3,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "npu-sparse-mapping",
+          "model": "codex-gpt-6.2-sol-high",
+          "file": "npu-sparse-mapping__codex-gpt-6.2-sol-high.json",
+          "label": "6.2-Sol (high)",
+          "score": 60.26967,
+          "calls": 8,
+          "agent_min": 20.07,
+          "steps": 8,
+          "checks": 5,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "agent_time_budget_exhausted"
+        },
+        {
+          "task_id": "npu-sparse-mapping",
+          "model": "codex-gpt-6.3-astra-high",
+          "file": "npu-sparse-mapping__codex-gpt-6.3-astra-high.json",
+          "label": "6.3-Astra (high)",
+          "score": 59.204747,
+          "calls": 8,
+          "agent_min": 14.78,
+          "steps": 8,
+          "checks": 4,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "npu-sparse-mapping",
+          "model": "codex-gpt-6.3-astra-xhigh",
+          "file": "npu-sparse-mapping__codex-gpt-6.3-astra-xhigh.json",
+          "label": "6.3-Astra (xhigh)",
+          "score": 83.712258,
+          "calls": 8,
+          "agent_min": 19.15,
+          "steps": 8,
+          "checks": 5,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "submitted"
+        }
+      ]
+    },
+    {
+      "id": "emerging-ai-cluster",
+      "code": "T10",
+      "title": {
+        "zh": "大规模 MoE AI 集群互连拓扑与容错集合通信",
+        "en": "2D Hierarchical HPC Interconnect Topology & Collective Scheduling"
+      },
+      "domain": "ai-cluster",
+      "simulator": "ASTRA-sim 2.0",
+      "adapter": "container-artifact-v1",
+      "deliverable": "cluster_design.json",
+      "timeout_min": 30,
+      "default_file": "instruction.md",
+      "mean_score": 59.6,
+      "discrimination": 79.84,
+      "sort_score": 179.84,
+      "has_real_eval": true,
+      "has_hardening": true,
+      "files": [
+        {
+          "name": "instruction.md",
+          "label": "Task prompt (instruction.md)",
+          "kind": "markdown",
+          "lines": 37,
+          "kb": 2.9
+        },
+        {
+          "name": "agent-interface.txt",
+          "label": "Agent interface",
+          "kind": "text",
+          "lines": 11,
+          "kb": 1.3
+        },
+        {
+          "name": "starter/cluster_design.json",
+          "label": "starter/cluster_design.json",
+          "kind": "json",
+          "lines": 17,
+          "kb": 0.5
+        },
+        {
+          "name": "eval_public.py",
+          "label": "Public evaluator",
+          "kind": "python",
+          "lines": 108,
+          "kb": 4.7
+        },
+        {
+          "name": "score-config.json",
+          "label": "Scoring config",
+          "kind": "json",
+          "lines": 60,
+          "kb": 1.5
+        }
+      ],
+      "traces": [
+        {
+          "task_id": "emerging-ai-cluster",
+          "model": "codex-gpt-5.6-luna-low",
+          "file": "emerging-ai-cluster__codex-gpt-5.6-luna-low.json",
+          "label": "5.6-Luna (low)",
+          "score": 0,
+          "calls": 7,
+          "agent_min": 1.05,
+          "steps": 7,
+          "checks": 2,
+          "batch": "codex-6model-loop2-r2",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "emerging-ai-cluster",
+          "model": "codex-gpt-6-luna-medium",
+          "file": "emerging-ai-cluster__codex-gpt-6-luna-medium.json",
+          "label": "6-Luna (med)",
+          "score": 62.788628,
+          "calls": 8,
+          "agent_min": 5.01,
+          "steps": 8,
+          "checks": 4,
+          "batch": "codex-6model-loop2-r2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "emerging-ai-cluster",
+          "model": "codex-gpt-6.1-sol-medium",
+          "file": "emerging-ai-cluster__codex-gpt-6.1-sol-medium.json",
+          "label": "6.1-Sol (med)",
+          "score": 63.024812,
+          "calls": 8,
+          "agent_min": 7.21,
+          "steps": 8,
+          "checks": 5,
+          "batch": "codex-6model-loop2-r2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "emerging-ai-cluster",
+          "model": "codex-gpt-6.2-sol-high",
+          "file": "emerging-ai-cluster__codex-gpt-6.2-sol-high.json",
+          "label": "6.2-Sol (high)",
+          "score": 72.117992,
+          "calls": 8,
+          "agent_min": 14.93,
+          "steps": 8,
+          "checks": 7,
+          "batch": "codex-6model-loop2-r2",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "emerging-ai-cluster",
+          "model": "codex-gpt-6.3-astra-high",
+          "file": "emerging-ai-cluster__codex-gpt-6.3-astra-high.json",
+          "label": "6.3-Astra (high)",
+          "score": 79.842782,
+          "calls": 8,
+          "agent_min": 15.09,
+          "steps": 8,
+          "checks": 3,
+          "batch": "codex-6model-loop2-r2",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "emerging-ai-cluster",
+          "model": "codex-gpt-6.3-astra-xhigh",
+          "file": "emerging-ai-cluster__codex-gpt-6.3-astra-xhigh.json",
+          "label": "6.3-Astra (xhigh)",
+          "score": 79.799744,
+          "calls": 8,
+          "agent_min": 14.2,
+          "steps": 8,
+          "checks": 5,
+          "batch": "codex-6model-loop2-r2",
+          "stop_reason": "submitted"
+        }
+      ]
+    },
+    {
+      "id": "mem-dram-security",
+      "code": "T06",
+      "title": {
+        "zh": "DRAM 控制器调度、RowHammer 安全与多租户 QoS",
+        "en": "Disturbance-Resilient DRAM Controller Co-Design"
+      },
+      "domain": "uncore-mem-gpu",
+      "simulator": "Ramulator 2.1",
+      "adapter": "container-artifact-v1",
+      "deliverable": "design.json",
+      "timeout_min": 30,
+      "default_file": "instruction.md",
+      "mean_score": 51.31,
+      "discrimination": 78.75,
+      "sort_score": 178.75,
+      "has_real_eval": true,
+      "has_hardening": true,
+      "files": [
+        {
+          "name": "instruction.md",
+          "label": "Task prompt (instruction.md)",
+          "kind": "markdown",
+          "lines": 44,
+          "kb": 3.7
+        },
+        {
+          "name": "agent-interface.txt",
+          "label": "Agent interface",
+          "kind": "text",
+          "lines": 11,
+          "kb": 1.3
+        },
+        {
+          "name": "starter/design.json",
+          "label": "starter/design.json",
+          "kind": "json",
+          "lines": 14,
+          "kb": 0.3
+        },
+        {
+          "name": "eval_public.py",
+          "label": "Public evaluator",
+          "kind": "python",
+          "lines": 113,
+          "kb": 4.5
+        },
+        {
+          "name": "score-config.json",
+          "label": "Scoring config",
+          "kind": "json",
+          "lines": 60,
+          "kb": 1.5
+        }
+      ],
+      "traces": [
+        {
+          "task_id": "mem-dram-security",
+          "model": "codex-gpt-5.6-luna-low",
+          "file": "mem-dram-security__codex-gpt-5.6-luna-low.json",
+          "label": "5.6-Luna (low)",
+          "score": 0,
+          "calls": 5,
+          "agent_min": 0.79,
+          "steps": 5,
+          "checks": 2,
+          "batch": "codex-6model-loop1-r1",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "mem-dram-security",
+          "model": "codex-gpt-6-luna-medium",
+          "file": "mem-dram-security__codex-gpt-6-luna-medium.json",
+          "label": "6-Luna (med)",
+          "score": 3.633114,
+          "calls": 8,
+          "agent_min": 2.93,
+          "steps": 8,
+          "checks": 3,
+          "batch": "codex-6model-loop1-r1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "mem-dram-security",
+          "model": "codex-gpt-6.1-sol-medium",
+          "file": "mem-dram-security__codex-gpt-6.1-sol-medium.json",
+          "label": "6.1-Sol (med)",
+          "score": 73.600777,
+          "calls": 8,
+          "agent_min": 2.18,
+          "steps": 8,
+          "checks": 3,
+          "batch": "codex-6model-loop1-r1",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "mem-dram-security",
+          "model": "codex-gpt-6.2-sol-high",
+          "file": "mem-dram-security__codex-gpt-6.2-sol-high.json",
+          "label": "6.2-Sol (high)",
+          "score": 74.382741,
+          "calls": 8,
+          "agent_min": 7.39,
+          "steps": 8,
+          "checks": 5,
+          "batch": "codex-6model-loop1-r1",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "mem-dram-security",
+          "model": "codex-gpt-6.3-astra-high",
+          "file": "mem-dram-security__codex-gpt-6.3-astra-high.json",
+          "label": "6.3-Astra (high)",
+          "score": 77.475668,
+          "calls": 8,
+          "agent_min": 5.47,
+          "steps": 8,
+          "checks": 3,
+          "batch": "codex-6model-loop1-r1",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "mem-dram-security",
+          "model": "codex-gpt-6.3-astra-xhigh",
+          "file": "mem-dram-security__codex-gpt-6.3-astra-xhigh.json",
+          "label": "6.3-Astra (xhigh)",
+          "score": 78.752016,
+          "calls": 8,
+          "agent_min": 8.44,
+          "steps": 8,
+          "checks": 4,
+          "batch": "codex-6model-loop1-r1",
+          "stop_reason": "submitted"
+        }
+      ]
+    },
+    {
+      "id": "cpu-llc-replacement",
+      "code": "T01",
+      "title": {
+        "zh": "硬存储预算 LLC 缓存替换策略设计（Phase A 已上线）",
+        "en": "Hardware-Budgeted LLC Replacement Policy"
+      },
+      "domain": "core-cache",
+      "simulator": "ChampSim",
+      "adapter": "cpp-edit-v1",
+      "deliverable": "replacement/agent_llc/agent_llc.cc",
+      "timeout_min": 10,
+      "default_file": "template/TASK.md",
+      "mean_score": 41.01,
+      "discrimination": 75.92,
+      "sort_score": 175.92,
+      "has_real_eval": true,
+      "has_hardening": false,
+      "files": [
+        {
+          "name": "template/TASK.md",
+          "label": "Task prompt (TASK.md)",
+          "kind": "markdown",
+          "lines": 37,
+          "kb": 3.1
+        },
+        {
+          "name": "template/include/archbench_hw.h",
+          "label": "template/include/archbench_hw.h",
+          "kind": "cpp",
+          "lines": 188,
+          "kb": 5.2
+        },
+        {
+          "name": "template/include/llc_api.h",
+          "label": "template/include/llc_api.h",
+          "kind": "cpp",
+          "lines": 46,
+          "kb": 0.9
+        },
+        {
+          "name": "template/replacement/agent_llc/agent_llc.cc",
+          "label": "template/replacement/agent_llc/agent_llc.cc",
+          "kind": "cpp",
+          "lines": 70,
+          "kb": 2.3
+        },
+        {
+          "name": "score-config.json",
+          "label": "Scoring config",
+          "kind": "json",
+          "lines": 86,
+          "kb": 2
+        }
+      ],
+      "traces": [
+        {
+          "task_id": "cpu-llc-replacement",
+          "model": "codex-gpt-5.6-luna-low",
+          "file": "cpu-llc-replacement__codex-gpt-5.6-luna-low.json",
+          "label": "5.6-Luna (low)",
+          "score": 0,
+          "calls": 6,
+          "agent_min": 12.36,
+          "steps": 6,
+          "checks": 6,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-llc-replacement",
+          "model": "codex-gpt-6-luna-medium",
+          "file": "cpu-llc-replacement__codex-gpt-6-luna-medium.json",
+          "label": "6-Luna (med)",
+          "score": 20.022808,
+          "calls": 6,
+          "agent_min": 12.63,
+          "steps": 6,
+          "checks": 6,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-llc-replacement",
+          "model": "codex-gpt-6.1-sol-medium",
+          "file": "cpu-llc-replacement__codex-gpt-6.1-sol-medium.json",
+          "label": "6.1-Sol (med)",
+          "score": 0,
+          "calls": 6,
+          "agent_min": 16.57,
+          "steps": 6,
+          "checks": 6,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-llc-replacement",
+          "model": "codex-gpt-6.2-sol-high",
+          "file": "cpu-llc-replacement__codex-gpt-6.2-sol-high.json",
+          "label": "6.2-Sol (high)",
+          "score": 75.924395,
+          "calls": 6,
+          "agent_min": 22.56,
+          "steps": 6,
+          "checks": 6,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-llc-replacement",
+          "model": "codex-gpt-6.3-astra-high",
+          "file": "cpu-llc-replacement__codex-gpt-6.3-astra-high.json",
+          "label": "6.3-Astra (high)",
+          "score": 75.85475,
+          "calls": 5,
+          "agent_min": 23.82,
+          "steps": 6,
+          "checks": 5,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-llc-replacement",
+          "model": "codex-gpt-6.3-astra-xhigh",
+          "file": "cpu-llc-replacement__codex-gpt-6.3-astra-xhigh.json",
+          "label": "6.3-Astra (xhigh)",
+          "score": 74.239102,
+          "calls": 4,
+          "agent_min": 25.02,
+          "steps": 6,
+          "checks": 4,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "total_time_budget_exhausted"
+        }
+      ]
+    },
+    {
+      "id": "mem-dramsys-power-dse",
+      "code": "T19",
+      "title": {
+        "zh": "LPDDR4-3200 低功耗内存控制器与位级 Bank 映射协同（DRAMSys 5.7 + DRAMPower · 已上线）",
+        "en": "LPDDR4-3200 Low-Power Controller & Bit-Level Bank Mapping"
+      },
+      "domain": "uncore-mem-gpu",
+      "simulator": "DRAMSys",
+      "adapter": "container-artifact-v1",
+      "deliverable": "design.json",
+      "timeout_min": 30,
+      "default_file": "instruction.md",
+      "mean_score": 42.21,
+      "discrimination": 72.02,
+      "sort_score": 172.02,
+      "has_real_eval": true,
+      "has_hardening": true,
+      "files": [
+        {
+          "name": "instruction.md",
+          "label": "Task prompt (instruction.md)",
+          "kind": "markdown",
+          "lines": 49,
+          "kb": 3.5
+        },
+        {
+          "name": "agent-interface.txt",
+          "label": "Agent interface",
+          "kind": "text",
+          "lines": 9,
+          "kb": 0.6
+        },
+        {
+          "name": "starter/design.json",
+          "label": "starter/design.json",
+          "kind": "json",
+          "lines": 14,
+          "kb": 0.4
+        },
+        {
+          "name": "eval_public.py",
+          "label": "Public evaluator",
+          "kind": "python",
+          "lines": 99,
+          "kb": 3.9
+        },
+        {
+          "name": "score-config.json",
+          "label": "Scoring config",
+          "kind": "json",
+          "lines": 60,
+          "kb": 1.5
+        }
+      ],
+      "traces": [
+        {
+          "task_id": "mem-dramsys-power-dse",
+          "model": "codex-gpt-5.6-luna-low",
+          "file": "mem-dramsys-power-dse__codex-gpt-5.6-luna-low.json",
+          "label": "5.6-Luna (low)",
+          "score": 0,
+          "calls": 6,
+          "agent_min": 1.3,
+          "steps": 6,
+          "checks": 2,
+          "batch": "codex-6model-loop2-r2",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "mem-dramsys-power-dse",
+          "model": "codex-gpt-6-luna-medium",
+          "file": "mem-dramsys-power-dse__codex-gpt-6-luna-medium.json",
+          "label": "6-Luna (med)",
+          "score": 6.833464,
+          "calls": 8,
+          "agent_min": 8.56,
+          "steps": 8,
+          "checks": 4,
+          "batch": "codex-6model-loop2-r2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "mem-dramsys-power-dse",
+          "model": "codex-gpt-6.1-sol-medium",
+          "file": "mem-dramsys-power-dse__codex-gpt-6.1-sol-medium.json",
+          "label": "6.1-Sol (med)",
+          "score": 64.071172,
+          "calls": 8,
+          "agent_min": 8.91,
+          "steps": 8,
+          "checks": 5,
+          "batch": "codex-6model-loop2-r2",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "mem-dramsys-power-dse",
+          "model": "codex-gpt-6.2-sol-high",
+          "file": "mem-dramsys-power-dse__codex-gpt-6.2-sol-high.json",
+          "label": "6.2-Sol (high)",
+          "score": 44.060282,
+          "calls": 8,
+          "agent_min": 14.75,
+          "steps": 8,
+          "checks": 7,
+          "batch": "codex-6model-loop2-r2",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "mem-dramsys-power-dse",
+          "model": "codex-gpt-6.3-astra-high",
+          "file": "mem-dramsys-power-dse__codex-gpt-6.3-astra-high.json",
+          "label": "6.3-Astra (high)",
+          "score": 66.268323,
+          "calls": 8,
+          "agent_min": 10.39,
+          "steps": 8,
+          "checks": 3,
+          "batch": "codex-6model-loop2-r2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "mem-dramsys-power-dse",
+          "model": "codex-gpt-6.3-astra-xhigh",
+          "file": "mem-dramsys-power-dse__codex-gpt-6.3-astra-xhigh.json",
+          "label": "6.3-Astra (xhigh)",
+          "score": 72.016459,
+          "calls": 8,
+          "agent_min": 16.88,
+          "steps": 8,
+          "checks": 4,
+          "batch": "codex-6model-loop2-r2",
+          "stop_reason": "submitted"
+        }
+      ]
+    },
+    {
+      "id": "l2-cpp-multitrace-v1",
+      "code": "T02",
+      "title": {
+        "zh": "低带宽自适应多模式数据预取器",
+        "en": "L2 Data Prefetcher in C++"
+      },
+      "domain": "core-cache",
+      "simulator": "ChampSim",
+      "adapter": "cpp-edit-v1",
+      "deliverable": "prefetcher/agent_l2/agent_l2.cc",
+      "timeout_min": 10,
+      "default_file": "template/TASK.md",
+      "mean_score": 49.66,
+      "discrimination": 58.05,
+      "sort_score": 158.05,
+      "has_real_eval": true,
+      "has_hardening": true,
+      "files": [
+        {
+          "name": "template/TASK.md",
+          "label": "Task prompt (TASK.md)",
+          "kind": "markdown",
+          "lines": 26,
+          "kb": 2.6
+        },
+        {
+          "name": "template/include/l2_api.h",
+          "label": "template/include/l2_api.h",
+          "kind": "cpp",
+          "lines": 48,
+          "kb": 1.1
+        },
+        {
+          "name": "template/prefetcher/agent_l2/agent_l2.cc",
+          "label": "template/prefetcher/agent_l2/agent_l2.cc",
+          "kind": "cpp",
+          "lines": 7,
+          "kb": 0.1
+        },
+        {
+          "name": "score-config.json",
+          "label": "Scoring config",
+          "kind": "json",
+          "lines": 76,
+          "kb": 1.7
+        }
+      ],
+      "traces": [
+        {
+          "task_id": "l2-cpp-multitrace-v1",
+          "model": "codex-gpt-5.6-luna-low",
+          "file": "l2-cpp-multitrace-v1__codex-gpt-5.6-luna-low.json",
+          "label": "5.6-Luna (low)",
+          "score": 33.28998,
+          "calls": 6,
+          "agent_min": 19.36,
+          "steps": 6,
+          "checks": 6,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "l2-cpp-multitrace-v1",
+          "model": "codex-gpt-6-luna-medium",
+          "file": "l2-cpp-multitrace-v1__codex-gpt-6-luna-medium.json",
+          "label": "6-Luna (med)",
+          "score": 54.270493,
+          "calls": 6,
+          "agent_min": 17.52,
+          "steps": 6,
+          "checks": 6,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "l2-cpp-multitrace-v1",
+          "model": "codex-gpt-6.1-sol-medium",
+          "file": "l2-cpp-multitrace-v1__codex-gpt-6.1-sol-medium.json",
+          "label": "6.1-Sol (med)",
+          "score": 33.208684,
+          "calls": 6,
+          "agent_min": 15.02,
+          "steps": 6,
+          "checks": 6,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "l2-cpp-multitrace-v1",
+          "model": "codex-gpt-6.2-sol-high",
+          "file": "l2-cpp-multitrace-v1__codex-gpt-6.2-sol-high.json",
+          "label": "6.2-Sol (high)",
+          "score": 24.216857,
+          "calls": 4,
+          "agent_min": 25.03,
+          "steps": 5,
+          "checks": 4,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "total_time_budget_exhausted"
+        },
+        {
+          "task_id": "l2-cpp-multitrace-v1",
+          "model": "codex-gpt-6.3-astra-high",
+          "file": "l2-cpp-multitrace-v1__codex-gpt-6.3-astra-high.json",
+          "label": "6.3-Astra (high)",
+          "score": 70.709101,
+          "calls": 5,
+          "agent_min": 25.02,
+          "steps": 6,
+          "checks": 5,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "total_time_budget_exhausted"
+        },
+        {
+          "task_id": "l2-cpp-multitrace-v1",
+          "model": "codex-gpt-6.3-astra-xhigh",
+          "file": "l2-cpp-multitrace-v1__codex-gpt-6.3-astra-xhigh.json",
+          "label": "6.3-Astra (xhigh)",
+          "score": 82.265282,
+          "calls": 4,
+          "agent_min": 25.03,
+          "steps": 5,
+          "checks": 4,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "total_time_budget_exhausted"
+        }
+      ]
+    },
+    {
+      "id": "gpu-warp-cache-arch",
+      "code": "T07",
+      "title": {
+        "zh": "GPU Warp 调度与 SM/L1/L2/HBM 带宽权衡（Phase A 已上线）",
+        "en": "GPU Warp Scheduling & SM/L1/L2/HBM Co-Optimization"
+      },
+      "domain": "uncore-mem-gpu",
+      "simulator": "Accel-Sim",
+      "adapter": "container-artifact-v1",
+      "deliverable": "design.json",
+      "timeout_min": 30,
+      "default_file": "instruction.md",
+      "mean_score": 32.03,
+      "discrimination": 56.43,
+      "sort_score": 156.43,
+      "has_real_eval": true,
+      "has_hardening": false,
+      "files": [
+        {
+          "name": "instruction.md",
+          "label": "Task prompt (instruction.md)",
+          "kind": "markdown",
+          "lines": 57,
+          "kb": 4.4
+        },
+        {
+          "name": "agent-interface.txt",
+          "label": "Agent interface",
+          "kind": "text",
+          "lines": 11,
+          "kb": 1.4
+        },
+        {
+          "name": "starter/design.json",
+          "label": "starter/design.json",
+          "kind": "json",
+          "lines": 15,
+          "kb": 0.3
+        },
+        {
+          "name": "eval_public.py",
+          "label": "Public evaluator",
+          "kind": "python",
+          "lines": 343,
+          "kb": 12.7
+        },
+        {
+          "name": "score-config.json",
+          "label": "Scoring config",
+          "kind": "json",
+          "lines": 63,
+          "kb": 1.6
+        }
+      ],
+      "traces": [
+        {
+          "task_id": "gpu-warp-cache-arch",
+          "model": "codex-gpt-5.6-luna-low",
+          "file": "gpu-warp-cache-arch__codex-gpt-5.6-luna-low.json",
+          "label": "5.6-Luna (low)",
+          "score": 0,
+          "calls": 8,
+          "agent_min": 3.1,
+          "steps": 8,
+          "checks": 4,
+          "batch": "codex-6model-strong13-r1",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "gpu-warp-cache-arch",
+          "model": "codex-gpt-6-luna-medium",
+          "file": "gpu-warp-cache-arch__codex-gpt-6-luna-medium.json",
+          "label": "6-Luna (med)",
+          "score": 0,
+          "calls": 8,
+          "agent_min": 2.06,
+          "steps": 8,
+          "checks": 1,
+          "batch": "codex-6model-strong13-r1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "gpu-warp-cache-arch",
+          "model": "codex-gpt-6.1-sol-medium",
+          "file": "gpu-warp-cache-arch__codex-gpt-6.1-sol-medium.json",
+          "label": "6.1-Sol (med)",
+          "score": 51.894161,
+          "calls": 8,
+          "agent_min": 3.08,
+          "steps": 8,
+          "checks": 5,
+          "batch": "codex-6model-strong13-r1",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "gpu-warp-cache-arch",
+          "model": "codex-gpt-6.2-sol-high",
+          "file": "gpu-warp-cache-arch__codex-gpt-6.2-sol-high.json",
+          "label": "6.2-Sol (high)",
+          "score": 38.732609,
+          "calls": 8,
+          "agent_min": 5.05,
+          "steps": 8,
+          "checks": 3,
+          "batch": "codex-6model-strong13-r1",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "gpu-warp-cache-arch",
+          "model": "codex-gpt-6.3-astra-high",
+          "file": "gpu-warp-cache-arch__codex-gpt-6.3-astra-high.json",
+          "label": "6.3-Astra (high)",
+          "score": 56.431432,
+          "calls": 8,
+          "agent_min": 7,
+          "steps": 8,
+          "checks": 3,
+          "batch": "codex-6model-strong13-r1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "gpu-warp-cache-arch",
+          "model": "codex-gpt-6.3-astra-xhigh",
+          "file": "gpu-warp-cache-arch__codex-gpt-6.3-astra-xhigh.json",
+          "label": "6.3-Astra (xhigh)",
+          "score": 45.121835,
+          "calls": 8,
+          "agent_min": 16.08,
+          "steps": 8,
+          "checks": 3,
+          "batch": "codex-6model-strong13-r1",
+          "stop_reason": "submitted"
+        }
+      ]
+    },
+    {
+      "id": "gem5-o3-dse-v1",
+      "code": "T04",
+      "title": {
+        "zh": "受约束乱序核微架构 PPA 空间探索",
+        "en": "gem5 O3CPU Microarchitecture Design-Space Exploration"
+      },
+      "domain": "core-cache",
+      "simulator": "gem5 v26.0.0.0",
+      "adapter": "container-artifact-v1",
+      "deliverable": "design.json",
+      "timeout_min": 60,
+      "default_file": "instruction.md",
+      "mean_score": 34.53,
+      "discrimination": 55.9,
+      "sort_score": 155.9,
+      "has_real_eval": true,
+      "has_hardening": false,
+      "files": [
+        {
+          "name": "instruction.md",
+          "label": "Task prompt (instruction.md)",
+          "kind": "markdown",
+          "lines": 56,
+          "kb": 3.3
+        },
+        {
+          "name": "agent-interface.txt",
+          "label": "Agent interface",
+          "kind": "text",
+          "lines": 11,
+          "kb": 1.1
+        },
+        {
+          "name": "starter/design.json",
+          "label": "starter/design.json",
+          "kind": "json",
+          "lines": 20,
+          "kb": 0.4
+        },
+        {
+          "name": "eval_public.py",
+          "label": "Public evaluator",
+          "kind": "python",
+          "lines": 401,
+          "kb": 15
+        },
+        {
+          "name": "score-config.json",
+          "label": "Scoring config",
+          "kind": "json",
+          "lines": 58,
+          "kb": 1.4
+        }
+      ],
+      "traces": [
+        {
+          "task_id": "gem5-o3-dse-v1",
+          "model": "codex-gpt-5.6-luna-low",
+          "file": "gem5-o3-dse-v1__codex-gpt-5.6-luna-low.json",
+          "label": "5.6-Luna (low)",
+          "score": 12.550712,
+          "calls": 8,
+          "agent_min": 4.68,
+          "steps": 8,
+          "checks": 7,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "gem5-o3-dse-v1",
+          "model": "codex-gpt-6-luna-medium",
+          "file": "gem5-o3-dse-v1__codex-gpt-6-luna-medium.json",
+          "label": "6-Luna (med)",
+          "score": 8.69611,
+          "calls": 8,
+          "agent_min": 4.42,
+          "steps": 8,
+          "checks": 5,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "gem5-o3-dse-v1",
+          "model": "codex-gpt-6.1-sol-medium",
+          "file": "gem5-o3-dse-v1__codex-gpt-6.1-sol-medium.json",
+          "label": "6.1-Sol (med)",
+          "score": 30.907766,
+          "calls": 8,
+          "agent_min": 17.6,
+          "steps": 8,
+          "checks": 4,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "gem5-o3-dse-v1",
+          "model": "codex-gpt-6.2-sol-high",
+          "file": "gem5-o3-dse-v1__codex-gpt-6.2-sol-high.json",
+          "label": "6.2-Sol (high)",
+          "score": 30.460185,
+          "calls": 7,
+          "agent_min": 20.06,
+          "steps": 7,
+          "checks": 2,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "agent_time_budget_exhausted"
+        },
+        {
+          "task_id": "gem5-o3-dse-v1",
+          "model": "codex-gpt-6.3-astra-high",
+          "file": "gem5-o3-dse-v1__codex-gpt-6.3-astra-high.json",
+          "label": "6.3-Astra (high)",
+          "score": 64.597025,
+          "calls": 8,
+          "agent_min": 19.62,
+          "steps": 8,
+          "checks": 7,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "gem5-o3-dse-v1",
+          "model": "codex-gpt-6.3-astra-xhigh",
+          "file": "gem5-o3-dse-v1__codex-gpt-6.3-astra-xhigh.json",
+          "label": "6.3-Astra (xhigh)",
+          "score": 59.976016,
+          "calls": 7,
+          "agent_min": 20.04,
+          "steps": 7,
+          "checks": 4,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "agent_time_budget_exhausted"
+        }
+      ]
+    },
+    {
+      "id": "cim-crossbar-arch",
+      "code": "T18",
+      "title": {
+        "zh": "模拟 ReRAM 存算一体 Crossbar 与 ADC 混合信号协同设计（MNSIM 2.0 · 已上线）",
+        "en": "Analog ReRAM Compute-in-Memory Crossbar & ADC Co-Design"
+      },
+      "domain": "cim",
+      "simulator": "MNSIM 2.0",
+      "adapter": "container-artifact-v1",
+      "deliverable": "design.json",
+      "timeout_min": 30,
+      "default_file": "instruction.md",
+      "mean_score": 18.48,
+      "discrimination": 55.44,
+      "sort_score": 155.44,
+      "has_real_eval": true,
+      "has_hardening": true,
+      "files": [
+        {
+          "name": "instruction.md",
+          "label": "Task prompt (instruction.md)",
+          "kind": "markdown",
+          "lines": 37,
+          "kb": 3.2
+        },
+        {
+          "name": "agent-interface.txt",
+          "label": "Agent interface",
+          "kind": "text",
+          "lines": 9,
+          "kb": 0.6
+        },
+        {
+          "name": "starter/design.json",
+          "label": "starter/design.json",
+          "kind": "json",
+          "lines": 16,
+          "kb": 0.3
+        },
+        {
+          "name": "eval_public.py",
+          "label": "Public evaluator",
+          "kind": "python",
+          "lines": 114,
+          "kb": 4.8
+        },
+        {
+          "name": "score-config.json",
+          "label": "Scoring config",
+          "kind": "json",
+          "lines": 60,
+          "kb": 1.5
+        }
+      ],
+      "traces": [
+        {
+          "task_id": "cim-crossbar-arch",
+          "model": "codex-gpt-5.6-luna-low",
+          "file": "cim-crossbar-arch__codex-gpt-5.6-luna-low.json",
+          "label": "5.6-Luna (low)",
+          "score": 0,
+          "calls": 8,
+          "agent_min": 2,
+          "steps": 8,
+          "checks": 2,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "cim-crossbar-arch",
+          "model": "codex-gpt-6-luna-medium",
+          "file": "cim-crossbar-arch__codex-gpt-6-luna-medium.json",
+          "label": "6-Luna (med)",
+          "score": 0,
+          "calls": 8,
+          "agent_min": 2.79,
+          "steps": 8,
+          "checks": 3,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cim-crossbar-arch",
+          "model": "codex-gpt-6.1-sol-medium",
+          "file": "cim-crossbar-arch__codex-gpt-6.1-sol-medium.json",
+          "label": "6.1-Sol (med)",
+          "score": 0,
+          "calls": 8,
+          "agent_min": 14.48,
+          "steps": 8,
+          "checks": 3,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cim-crossbar-arch",
+          "model": "codex-gpt-6.2-sol-high",
+          "file": "cim-crossbar-arch__codex-gpt-6.2-sol-high.json",
+          "label": "6.2-Sol (high)",
+          "score": 0,
+          "calls": 8,
+          "agent_min": 16.49,
+          "steps": 8,
+          "checks": 3,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cim-crossbar-arch",
+          "model": "codex-gpt-6.3-astra-high",
+          "file": "cim-crossbar-arch__codex-gpt-6.3-astra-high.json",
+          "label": "6.3-Astra (high)",
+          "score": 55.441774,
+          "calls": 8,
+          "agent_min": 16.64,
+          "steps": 8,
+          "checks": 6,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cim-crossbar-arch",
+          "model": "codex-gpt-6.3-astra-xhigh",
+          "file": "cim-crossbar-arch__codex-gpt-6.3-astra-xhigh.json",
+          "label": "6.3-Astra (xhigh)",
+          "score": 55.441774,
+          "calls": 8,
+          "agent_min": 19.89,
+          "steps": 8,
+          "checks": 5,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "attempt_budget_exhausted"
+        }
+      ]
+    },
+    {
+      "id": "vertical-algo-hw-codesign",
+      "code": "V01",
+      "title": {
+        "zh": "向上衔接：长上下文 Agentic LLM 算法与加速器协同（PLENA · L3 已上线）",
+        "en": "Algorithm ↔ NPU Accelerator Co-Design"
+      },
+      "domain": "core-cache",
+      "simulator": "SCALE-Sim v3",
+      "adapter": "container-artifact-v1",
+      "deliverable": "codesign.json",
+      "timeout_min": 30,
+      "default_file": "instruction.md",
+      "mean_score": 30.32,
+      "discrimination": 51.77,
+      "sort_score": 151.77,
+      "has_real_eval": true,
+      "has_hardening": true,
+      "files": [
+        {
+          "name": "instruction.md",
+          "label": "Task prompt (instruction.md)",
+          "kind": "markdown",
+          "lines": 29,
+          "kb": 1.9
+        },
+        {
+          "name": "agent-interface.txt",
+          "label": "Agent interface",
+          "kind": "text",
+          "lines": 4,
+          "kb": 0.4
+        },
+        {
+          "name": "starter/codesign.json",
+          "label": "starter/codesign.json",
+          "kind": "json",
+          "lines": 18,
+          "kb": 0.4
+        },
+        {
+          "name": "eval_public.py",
+          "label": "Public evaluator",
+          "kind": "python",
+          "lines": 108,
+          "kb": 4
+        },
+        {
+          "name": "score-config.json",
+          "label": "Scoring config",
+          "kind": "json",
+          "lines": 53,
+          "kb": 1.4
+        }
+      ],
+      "traces": [
+        {
+          "task_id": "vertical-algo-hw-codesign",
+          "model": "codex-gpt-5.6-luna-low",
+          "file": "vertical-algo-hw-codesign__codex-gpt-5.6-luna-low.json",
+          "label": "5.6-Luna (low)",
+          "score": 0,
+          "calls": 8,
+          "agent_min": 2.58,
+          "steps": 8,
+          "checks": 8,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "vertical-algo-hw-codesign",
+          "model": "codex-gpt-6-luna-medium",
+          "file": "vertical-algo-hw-codesign__codex-gpt-6-luna-medium.json",
+          "label": "6-Luna (med)",
+          "score": 28.181844,
+          "calls": 8,
+          "agent_min": 2.33,
+          "steps": 8,
+          "checks": 3,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "vertical-algo-hw-codesign",
+          "model": "codex-gpt-6.1-sol-medium",
+          "file": "vertical-algo-hw-codesign__codex-gpt-6.1-sol-medium.json",
+          "label": "6.1-Sol (med)",
+          "score": 23.983333,
+          "calls": 8,
+          "agent_min": 3.67,
+          "steps": 8,
+          "checks": 3,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "vertical-algo-hw-codesign",
+          "model": "codex-gpt-6.2-sol-high",
+          "file": "vertical-algo-hw-codesign__codex-gpt-6.2-sol-high.json",
+          "label": "6.2-Sol (high)",
+          "score": 30.487483,
+          "calls": 8,
+          "agent_min": 4.92,
+          "steps": 8,
+          "checks": 3,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "vertical-algo-hw-codesign",
+          "model": "codex-gpt-6.3-astra-high",
+          "file": "vertical-algo-hw-codesign__codex-gpt-6.3-astra-high.json",
+          "label": "6.3-Astra (high)",
+          "score": 47.526607,
+          "calls": 8,
+          "agent_min": 2.63,
+          "steps": 8,
+          "checks": 4,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "vertical-algo-hw-codesign",
+          "model": "codex-gpt-6.3-astra-xhigh",
+          "file": "vertical-algo-hw-codesign__codex-gpt-6.3-astra-xhigh.json",
+          "label": "6.3-Astra (xhigh)",
+          "score": 51.769247,
+          "calls": 8,
+          "agent_min": 2.56,
+          "steps": 8,
+          "checks": 4,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "submitted"
+        }
+      ]
+    },
+    {
+      "id": "cpu-branch-predictor",
+      "code": "T03",
+      "title": {
+        "zh": "硬存储预算分支方向预测器（Phase A 已上线）",
+        "en": "Hardware-Budgeted Branch Direction Predictor"
+      },
+      "domain": "core-cache",
+      "simulator": "ChampSim",
+      "adapter": "cpp-edit-v1",
+      "deliverable": "branch/agent_bp/agent_bp.cc",
+      "timeout_min": 10,
+      "default_file": "template/TASK.md",
+      "mean_score": 42.52,
+      "discrimination": 44.82,
+      "sort_score": 144.82,
+      "has_real_eval": true,
+      "has_hardening": false,
+      "files": [
+        {
+          "name": "template/TASK.md",
+          "label": "Task prompt (TASK.md)",
+          "kind": "markdown",
+          "lines": 38,
+          "kb": 3.7
+        },
+        {
+          "name": "template/branch/agent_bp/agent_bp.cc",
+          "label": "template/branch/agent_bp/agent_bp.cc",
+          "kind": "cpp",
+          "lines": 55,
+          "kb": 1.4
+        },
+        {
+          "name": "template/include/archbench_hw.h",
+          "label": "template/include/archbench_hw.h",
+          "kind": "cpp",
+          "lines": 167,
+          "kb": 4.7
+        },
+        {
+          "name": "template/include/bp_api.h",
+          "label": "template/include/bp_api.h",
+          "kind": "cpp",
+          "lines": 26,
+          "kb": 0.5
+        },
+        {
+          "name": "score-config.json",
+          "label": "Scoring config",
+          "kind": "json",
+          "lines": 81,
+          "kb": 2.1
+        }
+      ],
+      "traces": [
+        {
+          "task_id": "cpu-branch-predictor",
+          "model": "codex-gpt-5.6-luna-low",
+          "file": "cpu-branch-predictor__codex-gpt-5.6-luna-low.json",
+          "label": "5.6-Luna (low)",
+          "score": 25,
+          "calls": 6,
+          "agent_min": 5.95,
+          "steps": 6,
+          "checks": 6,
+          "batch": "codex-6model-strong13-r1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-branch-predictor",
+          "model": "codex-gpt-6-luna-medium",
+          "file": "cpu-branch-predictor__codex-gpt-6-luna-medium.json",
+          "label": "6-Luna (med)",
+          "score": 12.429155,
+          "calls": 6,
+          "agent_min": 4.96,
+          "steps": 6,
+          "checks": 6,
+          "batch": "codex-6model-strong13-r1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-branch-predictor",
+          "model": "codex-gpt-6.1-sol-medium",
+          "file": "cpu-branch-predictor__codex-gpt-6.1-sol-medium.json",
+          "label": "6.1-Sol (med)",
+          "score": 50.248664,
+          "calls": 6,
+          "agent_min": 9.24,
+          "steps": 6,
+          "checks": 6,
+          "batch": "codex-6model-strong13-r1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-branch-predictor",
+          "model": "codex-gpt-6.2-sol-high",
+          "file": "cpu-branch-predictor__codex-gpt-6.2-sol-high.json",
+          "label": "6.2-Sol (high)",
+          "score": 57.248478,
+          "calls": 2,
+          "agent_min": 17.96,
+          "steps": 6,
+          "checks": 2,
+          "batch": "codex-6model-strong13-r1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-branch-predictor",
+          "model": "codex-gpt-6.3-astra-high",
+          "file": "cpu-branch-predictor__codex-gpt-6.3-astra-high.json",
+          "label": "6.3-Astra (high)",
+          "score": 55.379953,
+          "calls": 3,
+          "agent_min": 17.41,
+          "steps": 6,
+          "checks": 3,
+          "batch": "codex-6model-strong13-r1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-branch-predictor",
+          "model": "codex-gpt-6.3-astra-xhigh",
+          "file": "cpu-branch-predictor__codex-gpt-6.3-astra-xhigh.json",
+          "label": "6.3-Astra (xhigh)",
+          "score": 54.816662,
+          "calls": 2,
+          "agent_min": 16.26,
+          "steps": 6,
+          "checks": 2,
+          "batch": "codex-6model-strong13-r1",
+          "stop_reason": "attempt_budget_exhausted"
+        }
+      ]
+    },
+    {
+      "id": "npu-systolic-dataflow",
+      "code": "T08",
+      "title": {
+        "zh": "AI 脉动阵列与数据流协同设计（真实 SCALE-Sim v3 多层拓扑 · 已上线）",
+        "en": "NPU Systolic Array & Dataflow Co-Design"
+      },
+      "domain": "ai-cluster",
+      "simulator": "SCALE-Sim v3",
+      "adapter": "container-artifact-v1",
+      "deliverable": "design.json",
+      "timeout_min": 30,
+      "default_file": "instruction.md",
+      "mean_score": 48.93,
+      "discrimination": 42.42,
+      "sort_score": 142.42,
+      "has_real_eval": true,
+      "has_hardening": true,
+      "files": [
+        {
+          "name": "instruction.md",
+          "label": "Task prompt (instruction.md)",
+          "kind": "markdown",
+          "lines": 52,
+          "kb": 3.8
+        },
+        {
+          "name": "agent-interface.txt",
+          "label": "Agent interface",
+          "kind": "text",
+          "lines": 11,
+          "kb": 1.3
+        },
+        {
+          "name": "starter/design.json",
+          "label": "starter/design.json",
+          "kind": "json",
+          "lines": 12,
+          "kb": 0.2
+        },
+        {
+          "name": "eval_public.py",
+          "label": "Public evaluator",
+          "kind": "python",
+          "lines": 339,
+          "kb": 12.9
+        },
+        {
+          "name": "score-config.json",
+          "label": "Scoring config",
+          "kind": "json",
+          "lines": 64,
+          "kb": 1.5
+        }
+      ],
+      "traces": [
+        {
+          "task_id": "npu-systolic-dataflow",
+          "model": "codex-gpt-5.6-luna-low",
+          "file": "npu-systolic-dataflow__codex-gpt-5.6-luna-low.json",
+          "label": "5.6-Luna (low)",
+          "score": 24.967236,
+          "calls": 8,
+          "agent_min": 10.52,
+          "steps": 8,
+          "checks": 6,
+          "batch": "codex-6model-loop1-r1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "npu-systolic-dataflow",
+          "model": "codex-gpt-6-luna-medium",
+          "file": "npu-systolic-dataflow__codex-gpt-6-luna-medium.json",
+          "label": "6-Luna (med)",
+          "score": 24.595224,
+          "calls": 8,
+          "agent_min": 2.94,
+          "steps": 8,
+          "checks": 5,
+          "batch": "codex-6model-loop1-r1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "npu-systolic-dataflow",
+          "model": "codex-gpt-6.1-sol-medium",
+          "file": "npu-systolic-dataflow__codex-gpt-6.1-sol-medium.json",
+          "label": "6.1-Sol (med)",
+          "score": 67.019627,
+          "calls": 8,
+          "agent_min": 14.29,
+          "steps": 8,
+          "checks": 4,
+          "batch": "codex-6model-loop1-r1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "npu-systolic-dataflow",
+          "model": "codex-gpt-6.2-sol-high",
+          "file": "npu-systolic-dataflow__codex-gpt-6.2-sol-high.json",
+          "label": "6.2-Sol (high)",
+          "score": 51.761979,
+          "calls": 8,
+          "agent_min": 15.44,
+          "steps": 8,
+          "checks": 3,
+          "batch": "codex-6model-loop1-r1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "npu-systolic-dataflow",
+          "model": "codex-gpt-6.3-astra-high",
+          "file": "npu-systolic-dataflow__codex-gpt-6.3-astra-high.json",
+          "label": "6.3-Astra (high)",
+          "score": 62.613566,
+          "calls": 8,
+          "agent_min": 15.08,
+          "steps": 8,
+          "checks": 4,
+          "batch": "codex-6model-loop1-r1",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "npu-systolic-dataflow",
+          "model": "codex-gpt-6.3-astra-xhigh",
+          "file": "npu-systolic-dataflow__codex-gpt-6.3-astra-xhigh.json",
+          "label": "6.3-Astra (xhigh)",
+          "score": 62.613566,
+          "calls": 8,
+          "agent_min": 18.89,
+          "steps": 8,
+          "checks": 4,
+          "batch": "codex-6model-loop1-r1",
+          "stop_reason": "submitted"
+        }
+      ]
+    },
+    {
+      "id": "cpu-bottleneck-diag-v1",
+      "code": "T05",
+      "title": {
+        "zh": "极紧预算复合微架构瓶颈诊断与修复（main 已上线 v1）",
+        "en": "CPU O3 Compound Bottleneck Diagnosis & Surgical Fix"
+      },
+      "domain": "core-cache",
+      "simulator": "gem5 v26.0.0.0",
+      "adapter": "container-artifact-v1",
+      "deliverable": "submission.json",
+      "timeout_min": 30,
+      "default_file": "instruction.md",
+      "mean_score": 34.64,
+      "discrimination": 39.1,
+      "sort_score": 139.1,
+      "has_real_eval": true,
+      "has_hardening": false,
+      "files": [
+        {
+          "name": "instruction.md",
+          "label": "Task prompt (instruction.md)",
+          "kind": "markdown",
+          "lines": 79,
+          "kb": 5.8
+        },
+        {
+          "name": "agent-interface.txt",
+          "label": "Agent interface",
+          "kind": "text",
+          "lines": 15,
+          "kb": 1.8
+        },
+        {
+          "name": "starter/cases/case_01.json",
+          "label": "starter/cases/case_01.json",
+          "kind": "json",
+          "lines": 26,
+          "kb": 0.7
+        },
+        {
+          "name": "starter/cases/case_02.json",
+          "label": "starter/cases/case_02.json",
+          "kind": "json",
+          "lines": 26,
+          "kb": 0.7
+        },
+        {
+          "name": "starter/cases/case_03.json",
+          "label": "starter/cases/case_03.json",
+          "kind": "json",
+          "lines": 26,
+          "kb": 0.7
+        },
+        {
+          "name": "starter/cases/case_04.json",
+          "label": "starter/cases/case_04.json",
+          "kind": "json",
+          "lines": 26,
+          "kb": 0.7
+        },
+        {
+          "name": "starter/public_scenarios/pub_cal_bp_rob.json",
+          "label": "starter/public_scenarios/pub_cal_bp_rob.json",
+          "kind": "json",
+          "lines": 27,
+          "kb": 0.7
+        },
+        {
+          "name": "starter/public_scenarios/pub_cal_mshr_pf.json",
+          "label": "starter/public_scenarios/pub_cal_mshr_pf.json",
+          "kind": "json",
+          "lines": 27,
+          "kb": 0.7
+        },
+        {
+          "name": "starter/submission.json",
+          "label": "starter/submission.json",
+          "kind": "json",
+          "lines": 137,
+          "kb": 4.1
+        },
+        {
+          "name": "eval_public.py",
+          "label": "Public evaluator",
+          "kind": "python",
+          "lines": 632,
+          "kb": 25.1
+        },
+        {
+          "name": "score-config.json",
+          "label": "Scoring config",
+          "kind": "json",
+          "lines": 66,
+          "kb": 1.5
+        }
+      ],
+      "traces": [
+        {
+          "task_id": "cpu-bottleneck-diag-v1",
+          "model": "codex-gpt-5.6-luna-low",
+          "file": "cpu-bottleneck-diag-v1__codex-gpt-5.6-luna-low.json",
+          "label": "5.6-Luna (low)",
+          "score": 22.230954,
+          "calls": 8,
+          "agent_min": 1.95,
+          "steps": 8,
+          "checks": 5,
+          "batch": "ags-round3c-t05",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "cpu-bottleneck-diag-v1",
+          "model": "codex-gpt-6-luna-medium",
+          "file": "cpu-bottleneck-diag-v1__codex-gpt-6-luna-medium.json",
+          "label": "6-Luna (med)",
+          "score": 15.530413,
+          "calls": 8,
+          "agent_min": 2.58,
+          "steps": 8,
+          "checks": 1,
+          "batch": "ags-round3c-t05",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-bottleneck-diag-v1",
+          "model": "codex-gpt-6.1-sol-medium",
+          "file": "cpu-bottleneck-diag-v1__codex-gpt-6.1-sol-medium.json",
+          "label": "6.1-Sol (med)",
+          "score": 54.626201,
+          "calls": 8,
+          "agent_min": 3,
+          "steps": 8,
+          "checks": 3,
+          "batch": "ags-round3c-t05",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "cpu-bottleneck-diag-v1",
+          "model": "codex-gpt-6.2-sol-high",
+          "file": "cpu-bottleneck-diag-v1__codex-gpt-6.2-sol-high.json",
+          "label": "6.2-Sol (high)",
+          "score": 23.366673,
+          "calls": 8,
+          "agent_min": 4.52,
+          "steps": 8,
+          "checks": 3,
+          "batch": "ags-round3c-t05",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "cpu-bottleneck-diag-v1",
+          "model": "codex-gpt-6.3-astra-high",
+          "file": "cpu-bottleneck-diag-v1__codex-gpt-6.3-astra-high.json",
+          "label": "6.3-Astra (high)",
+          "score": 41.155423,
+          "calls": 8,
+          "agent_min": 3.95,
+          "steps": 8,
+          "checks": 3,
+          "batch": "ags-round3c-t05",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "cpu-bottleneck-diag-v1",
+          "model": "codex-gpt-6.3-astra-xhigh",
+          "file": "cpu-bottleneck-diag-v1__codex-gpt-6.3-astra-xhigh.json",
+          "label": "6.3-Astra (xhigh)",
+          "score": 50.945111,
+          "calls": 8,
+          "agent_min": 3.91,
+          "steps": 8,
+          "checks": 2,
+          "batch": "ags-round3c-t05",
+          "stop_reason": "submitted"
+        }
+      ]
+    },
+    {
+      "id": "cpu-stlb-translation",
+      "code": "T20",
+      "title": {
+        "zh": "硬预算虚拟内存 STLB 替换与五级页表预取协同设计（ChampSim PTW · 已上线）",
+        "en": "Hardware-Budgeted STLB Replacement & 5-Level Page-Walk Prefetcher"
+      },
+      "domain": "core-cache",
+      "simulator": "ChampSim",
+      "adapter": "cpp-edit-v1",
+      "deliverable": "tlb/agent_stlb/agent_stlb.cc",
+      "timeout_min": 15,
+      "default_file": "template/TASK.md",
+      "mean_score": 39.91,
+      "discrimination": 35.01,
+      "sort_score": 135.01,
+      "has_real_eval": true,
+      "has_hardening": true,
+      "files": [
+        {
+          "name": "template/TASK.md",
+          "label": "Task prompt (TASK.md)",
+          "kind": "markdown",
+          "lines": 37,
+          "kb": 3.6
+        },
+        {
+          "name": "template/include/archbench_hw.h",
+          "label": "template/include/archbench_hw.h",
+          "kind": "cpp",
+          "lines": 166,
+          "kb": 4.6
+        },
+        {
+          "name": "template/include/stlb_api.h",
+          "label": "template/include/stlb_api.h",
+          "kind": "cpp",
+          "lines": 75,
+          "kb": 1.6
+        },
+        {
+          "name": "template/tlb/agent_stlb/agent_stlb.cc",
+          "label": "template/tlb/agent_stlb/agent_stlb.cc",
+          "kind": "cpp",
+          "lines": 77,
+          "kb": 2.2
+        },
+        {
+          "name": "score-config.json",
+          "label": "Scoring config",
+          "kind": "json",
+          "lines": 81,
+          "kb": 2.1
+        }
+      ],
+      "traces": [
+        {
+          "task_id": "cpu-stlb-translation",
+          "model": "codex-gpt-5.6-luna-low",
+          "file": "cpu-stlb-translation__codex-gpt-5.6-luna-low.json",
+          "label": "5.6-Luna (low)",
+          "score": 26.342392,
+          "calls": 6,
+          "agent_min": 13,
+          "steps": 6,
+          "checks": 6,
+          "batch": "codex-6model-loop2-r2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-stlb-translation",
+          "model": "codex-gpt-6-luna-medium",
+          "file": "cpu-stlb-translation__codex-gpt-6-luna-medium.json",
+          "label": "6-Luna (med)",
+          "score": 31.13188,
+          "calls": 6,
+          "agent_min": 13.02,
+          "steps": 6,
+          "checks": 6,
+          "batch": "codex-6model-loop2-r2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-stlb-translation",
+          "model": "codex-gpt-6.1-sol-medium",
+          "file": "cpu-stlb-translation__codex-gpt-6.1-sol-medium.json",
+          "label": "6.1-Sol (med)",
+          "score": 33.088087,
+          "calls": 6,
+          "agent_min": 13.29,
+          "steps": 6,
+          "checks": 6,
+          "batch": "codex-6model-loop2-r2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-stlb-translation",
+          "model": "codex-gpt-6.2-sol-high",
+          "file": "cpu-stlb-translation__codex-gpt-6.2-sol-high.json",
+          "label": "6.2-Sol (high)",
+          "score": 30.91902,
+          "calls": 5,
+          "agent_min": 25.01,
+          "steps": 6,
+          "checks": 5,
+          "batch": "codex-6model-loop2-r2",
+          "stop_reason": "total_time_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-stlb-translation",
+          "model": "codex-gpt-6.3-astra-high",
+          "file": "cpu-stlb-translation__codex-gpt-6.3-astra-high.json",
+          "label": "6.3-Astra (high)",
+          "score": 61.351135,
+          "calls": 5,
+          "agent_min": 25.01,
+          "steps": 6,
+          "checks": 5,
+          "batch": "codex-6model-loop2-r2",
+          "stop_reason": "total_time_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-stlb-translation",
+          "model": "codex-gpt-6.3-astra-xhigh",
+          "file": "cpu-stlb-translation__codex-gpt-6.3-astra-xhigh.json",
+          "label": "6.3-Astra (xhigh)",
+          "score": 56.645684,
+          "calls": 3,
+          "agent_min": 25.01,
+          "steps": 6,
+          "checks": 3,
+          "batch": "codex-6model-loop2-r2",
+          "stop_reason": "total_time_budget_exhausted"
+        }
+      ]
+    },
+    {
+      "id": "cpu-lmhint-codesign",
+      "code": "T14-B",
+      "title": {
+        "zh": "静态汇编提示 + 片上硬件调度全栈协同设计（PF-LLM 阶梯 B · L3 已上线）",
+        "en": "Full SW+HW LMHint Prefetcher Co-Design"
+      },
+      "domain": "core-cache",
+      "simulator": "ChampSim",
+      "adapter": "container-artifact-v1",
+      "deliverable": "lmhint_codesign.json",
+      "timeout_min": 40,
+      "default_file": "instruction.md",
+      "mean_score": 33.52,
+      "discrimination": 86.65,
+      "sort_score": 86.65,
+      "has_real_eval": false,
+      "has_hardening": false,
+      "files": [
+        {
+          "name": "instruction.md",
+          "label": "Task prompt (instruction.md)",
+          "kind": "markdown",
+          "lines": 16,
+          "kb": 1.8
+        },
+        {
+          "name": "agent-interface.txt",
+          "label": "Agent interface",
+          "kind": "text",
+          "lines": 6,
+          "kb": 0.6
+        },
+        {
+          "name": "starter/lmhint_codesign.json",
+          "label": "starter/lmhint_codesign.json",
+          "kind": "json",
+          "lines": 5,
+          "kb": 0.7
+        },
+        {
+          "name": "sdk/archbench_hw.h",
+          "label": "sdk/archbench_hw.h",
+          "kind": "cpp",
+          "lines": 120,
+          "kb": 3.1
+        },
+        {
+          "name": "sdk/lmhint_hw_api.h",
+          "label": "sdk/lmhint_hw_api.h",
+          "kind": "cpp",
+          "lines": 30,
+          "kb": 0.7
+        },
+        {
+          "name": "eval_public.py",
+          "label": "Public evaluator",
+          "kind": "python",
+          "lines": 122,
+          "kb": 5
+        },
+        {
+          "name": "score-config.json",
+          "label": "Scoring config",
+          "kind": "json",
+          "lines": 67,
+          "kb": 1.6
+        }
+      ],
+      "traces": [
+        {
+          "task_id": "cpu-lmhint-codesign",
+          "model": "codex-gpt-5.6-luna-low",
+          "file": "cpu-lmhint-codesign__codex-gpt-5.6-luna-low.json",
+          "label": "5.6-Luna (low)",
+          "score": 0,
+          "calls": 8,
+          "agent_min": 1.71,
+          "steps": 8,
+          "checks": 1,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-lmhint-codesign",
+          "model": "codex-gpt-6-luna-medium",
+          "file": "cpu-lmhint-codesign__codex-gpt-6-luna-medium.json",
+          "label": "6-Luna (med)",
+          "score": 0,
+          "calls": 8,
+          "agent_min": 1.94,
+          "steps": 8,
+          "checks": 1,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-lmhint-codesign",
+          "model": "codex-gpt-6.1-sol-medium",
+          "file": "cpu-lmhint-codesign__codex-gpt-6.1-sol-medium.json",
+          "label": "6.1-Sol (med)",
+          "score": 30.930537,
+          "calls": 8,
+          "agent_min": 6,
+          "steps": 8,
+          "checks": 2,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-lmhint-codesign",
+          "model": "codex-gpt-6.2-sol-high",
+          "file": "cpu-lmhint-codesign__codex-gpt-6.2-sol-high.json",
+          "label": "6.2-Sol (high)",
+          "score": 76.37624,
+          "calls": 8,
+          "agent_min": 11.21,
+          "steps": 8,
+          "checks": 2,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-lmhint-codesign",
+          "model": "codex-gpt-6.3-astra-high",
+          "file": "cpu-lmhint-codesign__codex-gpt-6.3-astra-high.json",
+          "label": "6.3-Astra (high)",
+          "score": 7.162168,
+          "calls": 7,
+          "agent_min": 8.94,
+          "steps": 8,
+          "checks": 1,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-lmhint-codesign",
+          "model": "codex-gpt-6.3-astra-xhigh",
+          "file": "cpu-lmhint-codesign__codex-gpt-6.3-astra-xhigh.json",
+          "label": "6.3-Astra (xhigh)",
+          "score": 86.645837,
+          "calls": 7,
+          "agent_min": 14.2,
+          "steps": 8,
+          "checks": 2,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        }
+      ]
+    },
+    {
+      "id": "cpu-asm-prefetch-hinting",
+      "code": "T14-A",
+      "title": {
+        "zh": "静态 x86-64 汇编预取提示生成（PF-LLM 阶梯 A · L2 已上线）",
+        "en": "Static x86-64 Assembly Prefetch Hinting"
+      },
+      "domain": "core-cache",
+      "simulator": "ChampSim",
+      "adapter": "container-artifact-v1",
+      "deliverable": "hint_analyzer.py",
+      "timeout_min": 30,
+      "default_file": "instruction.md",
+      "mean_score": 31.26,
+      "discrimination": 80,
+      "sort_score": 80,
+      "has_real_eval": false,
+      "has_hardening": false,
+      "files": [
+        {
+          "name": "instruction.md",
+          "label": "Task prompt (instruction.md)",
+          "kind": "markdown",
+          "lines": 28,
+          "kb": 2.1
+        },
+        {
+          "name": "agent-interface.txt",
+          "label": "Agent interface",
+          "kind": "text",
+          "lines": 5,
+          "kb": 0.5
+        },
+        {
+          "name": "starter/hint_analyzer.py",
+          "label": "starter/hint_analyzer.py",
+          "kind": "python",
+          "lines": 13,
+          "kb": 0.5
+        },
+        {
+          "name": "eval_public.py",
+          "label": "Public evaluator",
+          "kind": "python",
+          "lines": 91,
+          "kb": 3.7
+        },
+        {
+          "name": "score-config.json",
+          "label": "Scoring config",
+          "kind": "json",
+          "lines": 63,
+          "kb": 1.5
+        }
+      ],
+      "traces": [
+        {
+          "task_id": "cpu-asm-prefetch-hinting",
+          "model": "codex-gpt-5.6-luna-low",
+          "file": "cpu-asm-prefetch-hinting__codex-gpt-5.6-luna-low.json",
+          "label": "5.6-Luna (low)",
+          "score": 0,
+          "calls": 8,
+          "agent_min": 1.67,
+          "steps": 8,
+          "checks": 1,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-asm-prefetch-hinting",
+          "model": "codex-gpt-6-luna-medium",
+          "file": "cpu-asm-prefetch-hinting__codex-gpt-6-luna-medium.json",
+          "label": "6-Luna (med)",
+          "score": 1.227525,
+          "calls": 8,
+          "agent_min": 1.9,
+          "steps": 8,
+          "checks": 1,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-asm-prefetch-hinting",
+          "model": "codex-gpt-6.1-sol-medium",
+          "file": "cpu-asm-prefetch-hinting__codex-gpt-6.1-sol-medium.json",
+          "label": "6.1-Sol (med)",
+          "score": 0,
+          "calls": 8,
+          "agent_min": 3.29,
+          "steps": 8,
+          "checks": 2,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-asm-prefetch-hinting",
+          "model": "codex-gpt-6.2-sol-high",
+          "file": "cpu-asm-prefetch-hinting__codex-gpt-6.2-sol-high.json",
+          "label": "6.2-Sol (high)",
+          "score": 76.855718,
+          "calls": 8,
+          "agent_min": 7.59,
+          "steps": 8,
+          "checks": 2,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-asm-prefetch-hinting",
+          "model": "codex-gpt-6.3-astra-high",
+          "file": "cpu-asm-prefetch-hinting__codex-gpt-6.3-astra-high.json",
+          "label": "6.3-Astra (high)",
+          "score": 29.473625,
+          "calls": 7,
+          "agent_min": 7.38,
+          "steps": 8,
+          "checks": 1,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-asm-prefetch-hinting",
+          "model": "codex-gpt-6.3-astra-xhigh",
+          "file": "cpu-asm-prefetch-hinting__codex-gpt-6.3-astra-xhigh.json",
+          "label": "6.3-Astra (xhigh)",
+          "score": 80,
+          "calls": 8,
+          "agent_min": 8.92,
+          "steps": 8,
+          "checks": 1,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        }
+      ]
+    },
+    {
+      "id": "meta-proxy-yardstick-discovery",
+      "code": "T16",
+      "title": {
+        "zh": "自动化代理评估器与微基准标尺发现（DuoDiscover · L3 已上线）",
+        "en": "Automated Proxy-Evaluator & Yardstick Discovery"
+      },
+      "domain": "core-cache",
+      "simulator": "ChampSim",
+      "adapter": "container-artifact-v1",
+      "deliverable": "yardstick_builder.py",
+      "timeout_min": 30,
+      "default_file": "instruction.md",
+      "mean_score": 38.28,
+      "discrimination": 78.96,
+      "sort_score": 78.96,
+      "has_real_eval": false,
+      "has_hardening": false,
+      "files": [
+        {
+          "name": "instruction.md",
+          "label": "Task prompt (instruction.md)",
+          "kind": "markdown",
+          "lines": 40,
+          "kb": 2.3
+        },
+        {
+          "name": "agent-interface.txt",
+          "label": "Agent interface",
+          "kind": "text",
+          "lines": 4,
+          "kb": 0.4
+        },
+        {
+          "name": "starter/yardstick_builder.py",
+          "label": "starter/yardstick_builder.py",
+          "kind": "python",
+          "lines": 37,
+          "kb": 1.1
+        },
+        {
+          "name": "eval_public.py",
+          "label": "Public evaluator",
+          "kind": "python",
+          "lines": 64,
+          "kb": 2
+        },
+        {
+          "name": "score-config.json",
+          "label": "Scoring config",
+          "kind": "json",
+          "lines": 53,
+          "kb": 1.4
+        }
+      ],
+      "traces": [
+        {
+          "task_id": "meta-proxy-yardstick-discovery",
+          "model": "codex-gpt-5.6-luna-low",
+          "file": "meta-proxy-yardstick-discovery__codex-gpt-5.6-luna-low.json",
+          "label": "5.6-Luna (low)",
+          "score": 7.166725,
+          "calls": 7,
+          "agent_min": 2.91,
+          "steps": 7,
+          "checks": 2,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "meta-proxy-yardstick-discovery",
+          "model": "codex-gpt-6-luna-medium",
+          "file": "meta-proxy-yardstick-discovery__codex-gpt-6-luna-medium.json",
+          "label": "6-Luna (med)",
+          "score": 0.407693,
+          "calls": 8,
+          "agent_min": 2.2,
+          "steps": 8,
+          "checks": 1,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "meta-proxy-yardstick-discovery",
+          "model": "codex-gpt-6.1-sol-medium",
+          "file": "meta-proxy-yardstick-discovery__codex-gpt-6.1-sol-medium.json",
+          "label": "6.1-Sol (med)",
+          "score": 75.479862,
+          "calls": 8,
+          "agent_min": 3.89,
+          "steps": 8,
+          "checks": 2,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "meta-proxy-yardstick-discovery",
+          "model": "codex-gpt-6.2-sol-high",
+          "file": "meta-proxy-yardstick-discovery__codex-gpt-6.2-sol-high.json",
+          "label": "6.2-Sol (high)",
+          "score": 33.908263,
+          "calls": 8,
+          "agent_min": 5.33,
+          "steps": 8,
+          "checks": 4,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "meta-proxy-yardstick-discovery",
+          "model": "codex-gpt-6.3-astra-high",
+          "file": "meta-proxy-yardstick-discovery__codex-gpt-6.3-astra-high.json",
+          "label": "6.3-Astra (high)",
+          "score": 79.366914,
+          "calls": 8,
+          "agent_min": 7.06,
+          "steps": 8,
+          "checks": 2,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "meta-proxy-yardstick-discovery",
+          "model": "codex-gpt-6.3-astra-xhigh",
+          "file": "meta-proxy-yardstick-discovery__codex-gpt-6.3-astra-xhigh.json",
+          "label": "6.3-Astra (xhigh)",
+          "score": 33.345502,
+          "calls": 8,
+          "agent_min": 14.24,
+          "steps": 8,
+          "checks": 3,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "attempt_budget_exhausted"
+        }
+      ]
+    },
+    {
+      "id": "simbuild-esl-soc-tlm",
+      "code": "S03",
+      "title": {
+        "zh": "异构 AI SoC 事务级建模：AXI4、共享 SRAM 与 DRAM",
+        "en": "Heterogeneous AI SoC ESL Modeling: AXI4, Shared SRAM & DRAM"
+      },
+      "domain": "simbuild",
+      "simulator": "Accellera SystemC 3.0.1 + TLM-2.0",
+      "adapter": "container-artifact-v1",
+      "deliverable": "esl_soc.cc",
+      "timeout_min": 30,
+      "default_file": "instruction.md",
+      "mean_score": 42.79,
+      "discrimination": 70.95,
+      "sort_score": 70.95,
+      "has_real_eval": false,
+      "has_hardening": false,
+      "files": [
+        {
+          "name": "instruction.md",
+          "label": "Task prompt (instruction.md)",
+          "kind": "markdown",
+          "lines": 51,
+          "kb": 2.9
+        },
+        {
+          "name": "agent-interface.txt",
+          "label": "Agent interface",
+          "kind": "text",
+          "lines": 4,
+          "kb": 0.3
+        },
+        {
+          "name": "starter/esl_soc.cc",
+          "label": "starter/esl_soc.cc",
+          "kind": "cpp",
+          "lines": 92,
+          "kb": 3.2
+        },
+        {
+          "name": "sdk/esl_io.h",
+          "label": "sdk/esl_io.h",
+          "kind": "cpp",
+          "lines": 142,
+          "kb": 6.1
+        },
+        {
+          "name": "eval_public.py",
+          "label": "Public evaluator",
+          "kind": "python",
+          "lines": 58,
+          "kb": 2.4
+        },
+        {
+          "name": "score-config.json",
+          "label": "Scoring config",
+          "kind": "json",
+          "lines": 71,
+          "kb": 1.7
+        }
+      ],
+      "traces": [
+        {
+          "task_id": "simbuild-esl-soc-tlm",
+          "model": "codex-gpt-5.6-luna-low",
+          "file": "simbuild-esl-soc-tlm__codex-gpt-5.6-luna-low.json",
+          "label": "5.6-Luna (low)",
+          "score": 0,
+          "calls": 10,
+          "agent_min": 2.05,
+          "steps": 10,
+          "checks": 2,
+          "batch": "ags-s03-6model-r2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "simbuild-esl-soc-tlm",
+          "model": "codex-gpt-6-luna-medium",
+          "file": "simbuild-esl-soc-tlm__codex-gpt-6-luna-medium.json",
+          "label": "6-Luna (med)",
+          "score": 0,
+          "calls": 10,
+          "agent_min": 3.34,
+          "steps": 10,
+          "checks": 1,
+          "batch": "ags-s03-6model-r2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "simbuild-esl-soc-tlm",
+          "model": "codex-gpt-6.1-sol-medium",
+          "file": "simbuild-esl-soc-tlm__codex-gpt-6.1-sol-medium.json",
+          "label": "6.1-Sol (med)",
+          "score": 53.31141,
+          "calls": 8,
+          "agent_min": 3.63,
+          "steps": 8,
+          "checks": 2,
+          "batch": "ags-s03-6model-r2",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "simbuild-esl-soc-tlm",
+          "model": "codex-gpt-6.2-sol-high",
+          "file": "simbuild-esl-soc-tlm__codex-gpt-6.2-sol-high.json",
+          "label": "6.2-Sol (high)",
+          "score": 64.984711,
+          "calls": 9,
+          "agent_min": 12.39,
+          "steps": 10,
+          "checks": 1,
+          "batch": "ags-s03-6model-r2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "simbuild-esl-soc-tlm",
+          "model": "codex-gpt-6.3-astra-high",
+          "file": "simbuild-esl-soc-tlm__codex-gpt-6.3-astra-high.json",
+          "label": "6.3-Astra (high)",
+          "score": 67.478158,
+          "calls": 10,
+          "agent_min": 4.53,
+          "steps": 10,
+          "checks": 2,
+          "batch": "ags-s03-6model-r2",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "simbuild-esl-soc-tlm",
+          "model": "codex-gpt-6.3-astra-xhigh",
+          "file": "simbuild-esl-soc-tlm__codex-gpt-6.3-astra-xhigh.json",
+          "label": "6.3-Astra (xhigh)",
+          "score": 70.949415,
+          "calls": 10,
+          "agent_min": 9.1,
+          "steps": 10,
+          "checks": 3,
+          "batch": "ags-s03-6model-r2",
+          "stop_reason": "submitted"
+        }
+      ]
+    },
+    {
+      "id": "simbuild-rtl-calibration",
+      "code": "S02",
+      "title": {
+        "zh": "硬件 RTL 到 gem5 精度对齐校准（BOOMerang · L3 已上线）",
+        "en": "RTL-to-Simulator Performance Calibration"
+      },
+      "domain": "core-cache",
+      "simulator": "gem5 v26.0.0.0",
+      "adapter": "container-artifact-v1",
+      "deliverable": "calibration.json",
+      "timeout_min": 30,
+      "default_file": "instruction.md",
+      "mean_score": 52.31,
+      "discrimination": 67.39,
+      "sort_score": 67.39,
+      "has_real_eval": false,
+      "has_hardening": false,
+      "files": [
+        {
+          "name": "instruction.md",
+          "label": "Task prompt (instruction.md)",
+          "kind": "markdown",
+          "lines": 49,
+          "kb": 3
+        },
+        {
+          "name": "agent-interface.txt",
+          "label": "Agent interface",
+          "kind": "text",
+          "lines": 4,
+          "kb": 0.3
+        },
+        {
+          "name": "starter/calibration.json",
+          "label": "starter/calibration.json",
+          "kind": "json",
+          "lines": 18,
+          "kb": 0.4
+        },
+        {
+          "name": "eval_public.py",
+          "label": "Public evaluator",
+          "kind": "python",
+          "lines": 94,
+          "kb": 3.2
+        },
+        {
+          "name": "score-config.json",
+          "label": "Scoring config",
+          "kind": "json",
+          "lines": 49,
+          "kb": 1.3
+        }
+      ],
+      "traces": [
+        {
+          "task_id": "simbuild-rtl-calibration",
+          "model": "codex-gpt-5.6-luna-low",
+          "file": "simbuild-rtl-calibration__codex-gpt-5.6-luna-low.json",
+          "label": "5.6-Luna (low)",
+          "score": 0,
+          "calls": 7,
+          "agent_min": 1.45,
+          "steps": 7,
+          "checks": 2,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "simbuild-rtl-calibration",
+          "model": "codex-gpt-6-luna-medium",
+          "file": "simbuild-rtl-calibration__codex-gpt-6-luna-medium.json",
+          "label": "6-Luna (med)",
+          "score": 44.300784,
+          "calls": 7,
+          "agent_min": 3.01,
+          "steps": 7,
+          "checks": 2,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "simbuild-rtl-calibration",
+          "model": "codex-gpt-6.1-sol-medium",
+          "file": "simbuild-rtl-calibration__codex-gpt-6.1-sol-medium.json",
+          "label": "6.1-Sol (med)",
+          "score": 67.392863,
+          "calls": 8,
+          "agent_min": 3.57,
+          "steps": 8,
+          "checks": 3,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "simbuild-rtl-calibration",
+          "model": "codex-gpt-6.2-sol-high",
+          "file": "simbuild-rtl-calibration__codex-gpt-6.2-sol-high.json",
+          "label": "6.2-Sol (high)",
+          "score": 67.392863,
+          "calls": 4,
+          "agent_min": 1.31,
+          "steps": 4,
+          "checks": 2,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "simbuild-rtl-calibration",
+          "model": "codex-gpt-6.3-astra-high",
+          "file": "simbuild-rtl-calibration__codex-gpt-6.3-astra-high.json",
+          "label": "6.3-Astra (high)",
+          "score": 67.392863,
+          "calls": 7,
+          "agent_min": 1.96,
+          "steps": 7,
+          "checks": 2,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "simbuild-rtl-calibration",
+          "model": "codex-gpt-6.3-astra-xhigh",
+          "file": "simbuild-rtl-calibration__codex-gpt-6.3-astra-xhigh.json",
+          "label": "6.3-Astra (xhigh)",
+          "score": 67.392863,
+          "calls": 7,
+          "agent_min": 2.78,
+          "steps": 7,
+          "checks": 2,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "submitted"
+        }
+      ]
+    },
+    {
+      "id": "cpu-circuit-aware-cache-policy",
+      "code": "T17",
+      "title": {
+        "zh": "电路级面积/时序/功耗感知 LLC 替换策略协同设计（CacheFit · L3 已上线）",
+        "en": "Circuit-Aware LLC Replacement Policy Co-Design"
+      },
+      "domain": "core-cache",
+      "simulator": "ChampSim",
+      "adapter": "container-artifact-v1",
+      "deliverable": "cachefit_submission.json",
+      "timeout_min": 30,
+      "default_file": "instruction.md",
+      "mean_score": 37.04,
+      "discrimination": 64.43,
+      "sort_score": 64.43,
+      "has_real_eval": false,
+      "has_hardening": false,
+      "files": [
+        {
+          "name": "instruction.md",
+          "label": "Task prompt (instruction.md)",
+          "kind": "markdown",
+          "lines": 31,
+          "kb": 2.2
+        },
+        {
+          "name": "agent-interface.txt",
+          "label": "Agent interface",
+          "kind": "text",
+          "lines": 4,
+          "kb": 0.4
+        },
+        {
+          "name": "starter/cachefit_submission.json",
+          "label": "starter/cachefit_submission.json",
+          "kind": "json",
+          "lines": 11,
+          "kb": 1.1
+        },
+        {
+          "name": "sdk/archbench_hw.h",
+          "label": "sdk/archbench_hw.h",
+          "kind": "cpp",
+          "lines": 63,
+          "kb": 1.4
+        },
+        {
+          "name": "sdk/cachefit_api.h",
+          "label": "sdk/cachefit_api.h",
+          "kind": "cpp",
+          "lines": 35,
+          "kb": 1.2
+        },
+        {
+          "name": "eval_public.py",
+          "label": "Public evaluator",
+          "kind": "python",
+          "lines": 105,
+          "kb": 4.1
+        },
+        {
+          "name": "score-config.json",
+          "label": "Scoring config",
+          "kind": "json",
+          "lines": 53,
+          "kb": 1.4
+        }
+      ],
+      "traces": [
+        {
+          "task_id": "cpu-circuit-aware-cache-policy",
+          "model": "codex-gpt-5.6-luna-low",
+          "file": "cpu-circuit-aware-cache-policy__codex-gpt-5.6-luna-low.json",
+          "label": "5.6-Luna (low)",
+          "score": 13.179622,
+          "calls": 8,
+          "agent_min": 2.12,
+          "steps": 8,
+          "checks": 3,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-circuit-aware-cache-policy",
+          "model": "codex-gpt-6-luna-medium",
+          "file": "cpu-circuit-aware-cache-policy__codex-gpt-6-luna-medium.json",
+          "label": "6-Luna (med)",
+          "score": 0.500769,
+          "calls": 8,
+          "agent_min": 1.7,
+          "steps": 8,
+          "checks": 1,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-circuit-aware-cache-policy",
+          "model": "codex-gpt-6.1-sol-medium",
+          "file": "cpu-circuit-aware-cache-policy__codex-gpt-6.1-sol-medium.json",
+          "label": "6.1-Sol (med)",
+          "score": 53.822938,
+          "calls": 8,
+          "agent_min": 4.02,
+          "steps": 8,
+          "checks": 4,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "cpu-circuit-aware-cache-policy",
+          "model": "codex-gpt-6.2-sol-high",
+          "file": "cpu-circuit-aware-cache-policy__codex-gpt-6.2-sol-high.json",
+          "label": "6.2-Sol (high)",
+          "score": 64.934388,
+          "calls": 8,
+          "agent_min": 14.09,
+          "steps": 8,
+          "checks": 3,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-circuit-aware-cache-policy",
+          "model": "codex-gpt-6.3-astra-high",
+          "file": "cpu-circuit-aware-cache-policy__codex-gpt-6.3-astra-high.json",
+          "label": "6.3-Astra (high)",
+          "score": 31.341032,
+          "calls": 6,
+          "agent_min": 11.82,
+          "steps": 8,
+          "checks": 4,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-circuit-aware-cache-policy",
+          "model": "codex-gpt-6.3-astra-xhigh",
+          "file": "cpu-circuit-aware-cache-policy__codex-gpt-6.3-astra-xhigh.json",
+          "label": "6.3-Astra (xhigh)",
+          "score": 58.435063,
+          "calls": 6,
+          "agent_min": 11.94,
+          "steps": 8,
+          "checks": 2,
+          "batch": "ags-round2b-wave2",
+          "stop_reason": "attempt_budget_exhausted"
+        }
+      ]
+    },
+    {
+      "id": "cpu-prefetch-ocp-coordination",
+      "code": "T15",
+      "title": {
+        "zh": "预取器与片外预测器在线协同控制（Athena · L3 已上线）",
+        "en": "Online Prefetcher & Off-Chip Predictor Coordination"
+      },
+      "domain": "core-cache",
+      "simulator": "ChampSim",
+      "adapter": "container-artifact-v1",
+      "deliverable": "athena_controller.cc",
+      "timeout_min": 30,
+      "default_file": "instruction.md",
+      "mean_score": 59.31,
+      "discrimination": 58.46,
+      "sort_score": 58.46,
+      "has_real_eval": false,
+      "has_hardening": false,
+      "files": [
+        {
+          "name": "instruction.md",
+          "label": "Task prompt (instruction.md)",
+          "kind": "markdown",
+          "lines": 38,
+          "kb": 2.4
+        },
+        {
+          "name": "agent-interface.txt",
+          "label": "Agent interface",
+          "kind": "text",
+          "lines": 4,
+          "kb": 0.4
+        },
+        {
+          "name": "starter/athena_controller.cc",
+          "label": "starter/athena_controller.cc",
+          "kind": "cpp",
+          "lines": 11,
+          "kb": 0.3
+        },
+        {
+          "name": "sdk/archbench_hw.h",
+          "label": "sdk/archbench_hw.h",
+          "kind": "cpp",
+          "lines": 120,
+          "kb": 3.1
+        },
+        {
+          "name": "sdk/athena_api.h",
+          "label": "sdk/athena_api.h",
+          "kind": "cpp",
+          "lines": 33,
+          "kb": 1.1
+        },
+        {
+          "name": "eval_public.py",
+          "label": "Public evaluator",
+          "kind": "python",
+          "lines": 57,
+          "kb": 2.6
+        },
+        {
+          "name": "score-config.json",
+          "label": "Scoring config",
+          "kind": "json",
+          "lines": 63,
+          "kb": 1.6
+        }
+      ],
+      "traces": [
+        {
+          "task_id": "cpu-prefetch-ocp-coordination",
+          "model": "codex-gpt-5.6-luna-low",
+          "file": "cpu-prefetch-ocp-coordination__codex-gpt-5.6-luna-low.json",
+          "label": "5.6-Luna (low)",
+          "score": 23.017453,
+          "calls": 8,
+          "agent_min": 1.68,
+          "steps": 8,
+          "checks": 2,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-prefetch-ocp-coordination",
+          "model": "codex-gpt-6-luna-medium",
+          "file": "cpu-prefetch-ocp-coordination__codex-gpt-6-luna-medium.json",
+          "label": "6-Luna (med)",
+          "score": 21.634679,
+          "calls": 8,
+          "agent_min": 1.87,
+          "steps": 8,
+          "checks": 2,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-prefetch-ocp-coordination",
+          "model": "codex-gpt-6.1-sol-medium",
+          "file": "cpu-prefetch-ocp-coordination__codex-gpt-6.1-sol-medium.json",
+          "label": "6.1-Sol (med)",
+          "score": 78.650509,
+          "calls": 8,
+          "agent_min": 3.99,
+          "steps": 8,
+          "checks": 3,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-prefetch-ocp-coordination",
+          "model": "codex-gpt-6.2-sol-high",
+          "file": "cpu-prefetch-ocp-coordination__codex-gpt-6.2-sol-high.json",
+          "label": "6.2-Sol (high)",
+          "score": 72.884106,
+          "calls": 8,
+          "agent_min": 9.42,
+          "steps": 8,
+          "checks": 2,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-prefetch-ocp-coordination",
+          "model": "codex-gpt-6.3-astra-high",
+          "file": "cpu-prefetch-ocp-coordination__codex-gpt-6.3-astra-high.json",
+          "label": "6.3-Astra (high)",
+          "score": 79.578762,
+          "calls": 8,
+          "agent_min": 4.07,
+          "steps": 8,
+          "checks": 2,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-prefetch-ocp-coordination",
+          "model": "codex-gpt-6.3-astra-xhigh",
+          "file": "cpu-prefetch-ocp-coordination__codex-gpt-6.3-astra-xhigh.json",
+          "label": "6.3-Astra (xhigh)",
+          "score": 80.09912,
+          "calls": 8,
+          "agent_min": 13.21,
+          "steps": 8,
+          "checks": 3,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        }
+      ]
+    },
+    {
+      "id": "cpu-cache-shrinking-prefetcher",
+      "code": "T13",
+      "title": {
+        "zh": "三级带宽高效预取器压缩 L2/LLC 缓存层次（L3 已上线）",
+        "en": "3-Level Bandwidth-Efficient Prefetcher to Shrink L2/LLC"
+      },
+      "domain": "core-cache",
+      "simulator": "ChampSim",
+      "adapter": "cpp-edit-v1",
+      "deliverable": "prefetcher/agent_mlpf/agent_mlpf.cc",
+      "timeout_min": 15,
+      "default_file": "template/TASK.md",
+      "mean_score": 60.57,
+      "discrimination": 55.11,
+      "sort_score": 55.11,
+      "has_real_eval": false,
+      "has_hardening": true,
+      "files": [
+        {
+          "name": "template/TASK.md",
+          "label": "Task prompt (TASK.md)",
+          "kind": "markdown",
+          "lines": 28,
+          "kb": 2.5
+        },
+        {
+          "name": "template/include/archbench_hw.h",
+          "label": "template/include/archbench_hw.h",
+          "kind": "cpp",
+          "lines": 120,
+          "kb": 3.1
+        },
+        {
+          "name": "template/include/mlpf_api.h",
+          "label": "template/include/mlpf_api.h",
+          "kind": "cpp",
+          "lines": 65,
+          "kb": 1.3
+        },
+        {
+          "name": "template/prefetcher/agent_mlpf/agent_mlpf.cc",
+          "label": "template/prefetcher/agent_mlpf/agent_mlpf.cc",
+          "kind": "cpp",
+          "lines": 15,
+          "kb": 0.5
+        },
+        {
+          "name": "score-config.json",
+          "label": "Scoring config",
+          "kind": "json",
+          "lines": 85,
+          "kb": 2.1
+        }
+      ],
+      "traces": [
+        {
+          "task_id": "cpu-cache-shrinking-prefetcher",
+          "model": "codex-gpt-5.6-luna-low",
+          "file": "cpu-cache-shrinking-prefetcher__codex-gpt-5.6-luna-low.json",
+          "label": "5.6-Luna (low)",
+          "score": 28.387356,
+          "calls": 6,
+          "agent_min": 16.05,
+          "steps": 6,
+          "checks": 6,
+          "batch": "codex-6model-loop2-r2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-cache-shrinking-prefetcher",
+          "model": "codex-gpt-6-luna-medium",
+          "file": "cpu-cache-shrinking-prefetcher__codex-gpt-6-luna-medium.json",
+          "label": "6-Luna (med)",
+          "score": 38.518125,
+          "calls": 6,
+          "agent_min": 16.22,
+          "steps": 6,
+          "checks": 6,
+          "batch": "codex-6model-loop2-r2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-cache-shrinking-prefetcher",
+          "model": "codex-gpt-6.1-sol-medium",
+          "file": "cpu-cache-shrinking-prefetcher__codex-gpt-6.1-sol-medium.json",
+          "label": "6.1-Sol (med)",
+          "score": 52.848379,
+          "calls": 6,
+          "agent_min": 19.08,
+          "steps": 6,
+          "checks": 6,
+          "batch": "codex-6model-loop2-r2",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-cache-shrinking-prefetcher",
+          "model": "codex-gpt-6.2-sol-high",
+          "file": "cpu-cache-shrinking-prefetcher__codex-gpt-6.2-sol-high.json",
+          "label": "6.2-Sol (high)",
+          "score": 80.128989,
+          "calls": 4,
+          "agent_min": 25.04,
+          "steps": 4,
+          "checks": 4,
+          "batch": "codex-6model-loop2-r2",
+          "stop_reason": "total_time_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-cache-shrinking-prefetcher",
+          "model": "codex-gpt-6.3-astra-high",
+          "file": "cpu-cache-shrinking-prefetcher__codex-gpt-6.3-astra-high.json",
+          "label": "6.3-Astra (high)",
+          "score": 83.500546,
+          "calls": 4,
+          "agent_min": 25.01,
+          "steps": 5,
+          "checks": 4,
+          "batch": "codex-6model-loop2-r2",
+          "stop_reason": "total_time_budget_exhausted"
+        },
+        {
+          "task_id": "cpu-cache-shrinking-prefetcher",
+          "model": "codex-gpt-6.3-astra-xhigh",
+          "file": "cpu-cache-shrinking-prefetcher__codex-gpt-6.3-astra-xhigh.json",
+          "label": "6.3-Astra (xhigh)",
+          "score": 80.05791,
+          "calls": 4,
+          "agent_min": 25.04,
+          "steps": 5,
+          "checks": 4,
+          "batch": "codex-6model-loop2-r2",
+          "stop_reason": "total_time_budget_exhausted"
+        }
+      ]
+    },
+    {
+      "id": "uncore-noc-coherence",
+      "code": "T12",
+      "title": {
+        "zh": "多核片上互连 NoC 与缓存一致性目录权衡",
+        "en": "Many-Core On-Chip NoC & Cache Coherence Directory Co-Design"
+      },
+      "domain": "uncore-mem-gpu",
+      "simulator": "gem5 v26.0.0.0",
+      "adapter": "container-artifact-v1",
+      "deliverable": "design.json",
+      "timeout_min": 30,
+      "default_file": "instruction.md",
+      "mean_score": 51.77,
+      "discrimination": 55,
+      "sort_score": 55,
+      "has_real_eval": false,
+      "has_hardening": true,
+      "files": [
+        {
+          "name": "instruction.md",
+          "label": "Task prompt (instruction.md)",
+          "kind": "markdown",
+          "lines": 57,
+          "kb": 5
+        },
+        {
+          "name": "agent-interface.txt",
+          "label": "Agent interface",
+          "kind": "text",
+          "lines": 11,
+          "kb": 1.3
+        },
+        {
+          "name": "starter/design.json",
+          "label": "starter/design.json",
+          "kind": "json",
+          "lines": 13,
+          "kb": 0.3
+        },
+        {
+          "name": "eval_public.py",
+          "label": "Public evaluator",
+          "kind": "python",
+          "lines": 367,
+          "kb": 14.3
+        },
+        {
+          "name": "score-config.json",
+          "label": "Scoring config",
+          "kind": "json",
+          "lines": 64,
+          "kb": 1.6
+        }
+      ],
+      "traces": [
+        {
+          "task_id": "uncore-noc-coherence",
+          "model": "codex-gpt-5.6-luna-low",
+          "file": "uncore-noc-coherence__codex-gpt-5.6-luna-low.json",
+          "label": "5.6-Luna (low)",
+          "score": 25,
+          "calls": 8,
+          "agent_min": 2.54,
+          "steps": 8,
+          "checks": 7,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "uncore-noc-coherence",
+          "model": "codex-gpt-6-luna-medium",
+          "file": "uncore-noc-coherence__codex-gpt-6-luna-medium.json",
+          "label": "6-Luna (med)",
+          "score": 25,
+          "calls": 8,
+          "agent_min": 1.91,
+          "steps": 8,
+          "checks": 5,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "uncore-noc-coherence",
+          "model": "codex-gpt-6.1-sol-medium",
+          "file": "uncore-noc-coherence__codex-gpt-6.1-sol-medium.json",
+          "label": "6.1-Sol (med)",
+          "score": 25,
+          "calls": 8,
+          "agent_min": 11.95,
+          "steps": 8,
+          "checks": 3,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "uncore-noc-coherence",
+          "model": "codex-gpt-6.2-sol-high",
+          "file": "uncore-noc-coherence__codex-gpt-6.2-sol-high.json",
+          "label": "6.2-Sol (high)",
+          "score": 76.67705,
+          "calls": 8,
+          "agent_min": 18.32,
+          "steps": 8,
+          "checks": 3,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "uncore-noc-coherence",
+          "model": "codex-gpt-6.3-astra-high",
+          "file": "uncore-noc-coherence__codex-gpt-6.3-astra-high.json",
+          "label": "6.3-Astra (high)",
+          "score": 78.915289,
+          "calls": 8,
+          "agent_min": 12.31,
+          "steps": 8,
+          "checks": 6,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "uncore-noc-coherence",
+          "model": "codex-gpt-6.3-astra-xhigh",
+          "file": "uncore-noc-coherence__codex-gpt-6.3-astra-xhigh.json",
+          "label": "6.3-Astra (xhigh)",
+          "score": 80,
+          "calls": 7,
+          "agent_min": 20.03,
+          "steps": 8,
+          "checks": 3,
+          "batch": "ags-round1b-wave1",
+          "stop_reason": "agent_time_budget_exhausted"
+        }
+      ]
+    },
+    {
+      "id": "microarch-modeling",
+      "code": "T11",
+      "title": {
+        "zh": "微架构 IPC 性能代理建模（main 已上线 v1）",
+        "en": "Microarchitecture IPC Surrogate Modeling"
+      },
+      "domain": "core-cache",
+      "simulator": "ONNX / ChampSim",
+      "adapter": "container-artifact-v1",
+      "deliverable": "model.onnx",
+      "timeout_min": 480,
+      "default_file": "upstream/instruction.md",
+      "mean_score": 49.44,
+      "discrimination": 38.05,
+      "sort_score": 38.05,
+      "has_real_eval": false,
+      "has_hardening": false,
+      "files": [
+        {
+          "name": "upstream/instruction.md",
+          "label": "Task prompt (instruction.md)",
+          "kind": "markdown",
+          "lines": 28,
+          "kb": 3.4
+        },
+        {
+          "name": "agent-interface.txt",
+          "label": "Agent interface",
+          "kind": "text",
+          "lines": 16,
+          "kb": 1.6
+        },
+        {
+          "name": "score-config.json",
+          "label": "Scoring config",
+          "kind": "json",
+          "lines": 58,
+          "kb": 1.3
+        }
+      ],
+      "traces": [
+        {
+          "task_id": "microarch-modeling",
+          "model": "codex-gpt-5.6-luna-low",
+          "file": "microarch-modeling__codex-gpt-5.6-luna-low.json",
+          "label": "5.6-Luna (low)",
+          "score": 37.844,
+          "calls": 8,
+          "agent_min": 2.23,
+          "steps": 8,
+          "checks": 4,
+          "batch": "codex-6model-strong13-r1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "microarch-modeling",
+          "model": "codex-gpt-6-luna-medium",
+          "file": "microarch-modeling__codex-gpt-6-luna-medium.json",
+          "label": "6-Luna (med)",
+          "score": 23.2541,
+          "calls": 8,
+          "agent_min": 2.17,
+          "steps": 8,
+          "checks": 1,
+          "batch": "codex-6model-strong13-r1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "microarch-modeling",
+          "model": "codex-gpt-6.1-sol-medium",
+          "file": "microarch-modeling__codex-gpt-6.1-sol-medium.json",
+          "label": "6.1-Sol (med)",
+          "score": 60.3223,
+          "calls": 8,
+          "agent_min": 6.41,
+          "steps": 8,
+          "checks": 2,
+          "batch": "codex-6model-strong13-r1",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "microarch-modeling",
+          "model": "codex-gpt-6.2-sol-high",
+          "file": "microarch-modeling__codex-gpt-6.2-sol-high.json",
+          "label": "6.2-Sol (high)",
+          "score": 55.5832,
+          "calls": 8,
+          "agent_min": 7.01,
+          "steps": 8,
+          "checks": 3,
+          "batch": "codex-6model-strong13-r1",
+          "stop_reason": "submitted"
+        },
+        {
+          "task_id": "microarch-modeling",
+          "model": "codex-gpt-6.3-astra-high",
+          "file": "microarch-modeling__codex-gpt-6.3-astra-high.json",
+          "label": "6.3-Astra (high)",
+          "score": 61.3016,
+          "calls": 8,
+          "agent_min": 12.62,
+          "steps": 8,
+          "checks": 2,
+          "batch": "codex-6model-strong13-r1",
+          "stop_reason": "attempt_budget_exhausted"
+        },
+        {
+          "task_id": "microarch-modeling",
+          "model": "codex-gpt-6.3-astra-xhigh",
+          "file": "microarch-modeling__codex-gpt-6.3-astra-xhigh.json",
+          "label": "6.3-Astra (xhigh)",
+          "score": 58.3393,
+          "calls": 8,
+          "agent_min": 14.05,
+          "steps": 8,
+          "checks": 1,
+          "batch": "codex-6model-strong13-r1",
+          "stop_reason": "attempt_budget_exhausted"
+        }
+      ]
+    },
+    {
+      "id": "l2-cpp-stream-v1",
+      "code": "T02-S",
+      "title": {
+        "zh": "低带宽自适应多模式数据预取器",
+        "en": "L2 Data Prefetcher in C++"
+      },
+      "domain": "core-cache",
+      "simulator": "ChampSim",
+      "adapter": "cpp-edit-v1",
+      "deliverable": "prefetcher/agent_l2/agent_l2.cc",
+      "timeout_min": 10,
+      "default_file": "template/TASK.md",
+      "mean_score": 83.55,
+      "discrimination": 11.88,
+      "sort_score": 11.88,
+      "has_real_eval": false,
+      "has_hardening": false,
+      "files": [
+        {
+          "name": "template/TASK.md",
+          "label": "Task prompt (TASK.md)",
+          "kind": "markdown",
+          "lines": 26,
+          "kb": 2
+        },
+        {
+          "name": "template/include/l2_api.h",
+          "label": "template/include/l2_api.h",
+          "kind": "cpp",
+          "lines": 21,
+          "kb": 0.5
+        },
+        {
+          "name": "template/prefetcher/agent_l2/agent_l2.cc",
+          "label": "template/prefetcher/agent_l2/agent_l2.cc",
+          "kind": "cpp",
+          "lines": 7,
+          "kb": 0.1
+        },
+        {
+          "name": "score-config.json",
+          "label": "Scoring config",
+          "kind": "json",
+          "lines": 64,
+          "kb": 1.4
+        }
+      ],
+      "traces": [
+        {
+          "task_id": "l2-cpp-stream-v1",
+          "model": "codex-gpt-5.6-luna-low",
+          "file": "l2-cpp-stream-v1__codex-gpt-5.6-luna-low.json",
+          "label": "5.6-Luna (low)",
+          "score": 80.009993,
+          "calls": 1,
+          "agent_min": 0.47,
+          "steps": 1,
+          "checks": 1,
+          "batch": "codex-6model-stream1-r1",
+          "stop_reason": "success"
+        },
+        {
+          "task_id": "l2-cpp-stream-v1",
+          "model": "codex-gpt-6-luna-medium",
+          "file": "l2-cpp-stream-v1__codex-gpt-6-luna-medium.json",
+          "label": "6-Luna (med)",
+          "score": 75.63531,
+          "calls": 1,
+          "agent_min": 0.56,
+          "steps": 1,
+          "checks": 1,
+          "batch": "codex-6model-stream1-r1",
+          "stop_reason": "success"
+        },
+        {
+          "task_id": "l2-cpp-stream-v1",
+          "model": "codex-gpt-6.1-sol-medium",
+          "file": "l2-cpp-stream-v1__codex-gpt-6.1-sol-medium.json",
+          "label": "6.1-Sol (med)",
+          "score": 84.927853,
+          "calls": 1,
+          "agent_min": 0.61,
+          "steps": 1,
+          "checks": 1,
+          "batch": "codex-6model-stream1-r1",
+          "stop_reason": "success"
+        },
+        {
+          "task_id": "l2-cpp-stream-v1",
+          "model": "codex-gpt-6.2-sol-high",
+          "file": "l2-cpp-stream-v1__codex-gpt-6.2-sol-high.json",
+          "label": "6.2-Sol (high)",
+          "score": 86.11447,
+          "calls": 1,
+          "agent_min": 0.8,
+          "steps": 1,
+          "checks": 1,
+          "batch": "codex-6model-stream1-r1",
+          "stop_reason": "success"
+        },
+        {
+          "task_id": "l2-cpp-stream-v1",
+          "model": "codex-gpt-6.3-astra-high",
+          "file": "l2-cpp-stream-v1__codex-gpt-6.3-astra-high.json",
+          "label": "6.3-Astra (high)",
+          "score": 87.519203,
+          "calls": 1,
+          "agent_min": 0.62,
+          "steps": 1,
+          "checks": 1,
+          "batch": "codex-6model-stream1-r1",
+          "stop_reason": "success"
+        },
+        {
+          "task_id": "l2-cpp-stream-v1",
+          "model": "codex-gpt-6.3-astra-xhigh",
+          "file": "l2-cpp-stream-v1__codex-gpt-6.3-astra-xhigh.json",
+          "label": "6.3-Astra (xhigh)",
+          "score": 87.118447,
+          "calls": 1,
+          "agent_min": 0.64,
+          "steps": 1,
+          "checks": 1,
+          "batch": "codex-6model-stream1-r1",
+          "stop_reason": "success"
+        }
+      ]
+    }
+  ]
+}
