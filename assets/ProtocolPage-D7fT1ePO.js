@@ -1,4 +1,4 @@
-import{a as h,j as e,u as p,v as i,w as n}from"./index-Cb84eEA9.js";import"./react-BRnhmgIC.js";const c=`{
+import{a as h,j as e,u as p,v as i,w as n}from"./index-BFo4PJ1P.js";import"./react-BRnhmgIC.js";const c=`{
   "primary_bottleneck": "DRAM_BW_SATURATION",
   "predicted_deltas": {
     "ipc": "up",
